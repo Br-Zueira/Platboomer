@@ -9,6 +9,9 @@ function Tile.new(x, y)
     local self = setmetatable({}, Tile)
     self.x = x
     self.y = y
+    self.body = love.physics.newBody(World, self.x, self.y, "static")
+    self.shape = love.physics.newRectangleShape(self.width, self.height)
+    self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     return self
 end
 
@@ -19,4 +22,13 @@ function Tile:draw()
         self.width, self.height
     )
 end
+
+function Tile:destroy()
+    self.body:destroy()
+    self.body = nil
+    self.fixture = nil
+    self.shape:destroy()
+    self.shape = nil
+end
+
 return Tile
