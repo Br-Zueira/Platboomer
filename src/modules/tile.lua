@@ -12,13 +12,11 @@ function Tile.new(x, y)
     return self
 end
 
-function Tile:draw(camera)
+function Tile:draw()
     love.graphics.setColor(self.color)
-    love.graphics.rectangle("fill", 
-        self.x - camera.x, 
-        self.y - camera.y, 
-        self.width, 
-        self.height
+    love.graphics.rectangle("fill",
+        self.x, self.y,
+        self.width, self.height
     )
 end
 return Tile

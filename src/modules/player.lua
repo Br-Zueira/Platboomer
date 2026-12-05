@@ -9,19 +9,30 @@ function Player.new(x, y)
     local self = setmetatable({}, Player)
     self.x = x
     self.y = y
+    self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
+    self.shape = love.physics.newRectangleShape(self.width, self.height)
+    self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     return self
 end
 
 function Player:update(dt)
+    self.x, self.y = self.body:getPosition()
 end
 
-function Player:draw(camera)
+function Player:draw()
     love.graphics.setColor(self.color)
     love.graphics.rectangle("fill",
-        self.x - camera.x,
-        self.y - camera.y,
+        self.x, self.y,
         self.width, self.height
     )
+end
+
+function Player:destroy()
+    self.body:destroy()
+    self.body = nil
+    self.fixture = nil
+    self.shape:destroy()
+    self.shape = nil
 end
 
 return Player
