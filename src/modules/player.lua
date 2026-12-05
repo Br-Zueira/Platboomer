@@ -22,7 +22,7 @@ end
 function Player:draw()
     love.graphics.setColor(self.color)
     love.graphics.rectangle("fill",
-        self.x, self.y,
+        self.x - self.width/2, self.y - self.height/2,
         self.width, self.height
     )
 end
