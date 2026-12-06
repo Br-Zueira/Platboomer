@@ -5,6 +5,10 @@ local levelLoader = {}
 levelLoader.tiles = {}
 levelLoader.props = {}
 
+levelLoader.constructors = {
+    [1] = require("props.crate")
+}
+
 function levelLoader.loadLevel(levelname, player, bulletList)
     local meter = love.physics.getMeter()
     local level = require("maps." .. levelname)
@@ -31,19 +35,25 @@ function levelLoader.loadLevel(levelname, player, bulletList)
             local x = (j - 1) * meter
             local y = (i - 1) * meter
             if id == 1 then
-                local t = tile.new(x, y)
-                table.insert(levelLoader.tiles, t)
+                table.insert(levelLoader.tiles, tile.new(x, y))
             elseif id == 2 then
                 player.body:setLinearVelocity(0, 0)
                 player.body:setPosition(x, y)
             end
         end
     end
+
+    for _, prop in ipairs(level.props) do
+        if levelLoader.constructors[prop.id] then
+            local p = levelLoader.constructors[prop.id].new(prop.x, prop.y, prop.orientation, prop.data)
+            table.insert(levelLoader.props, p)
+        end
+    end
 end
 
 function levelLoader.update(dt)
     for _, prop in ipairs(levelLoader.props) do
-        if prop.update then prop.update(dt) end
+        if prop.update then prop:update(dt) end
     end
 end
 
@@ -52,7 +62,7 @@ function levelLoader.draw()
         tile:draw()
     end
     for _, prop in ipairs(levelLoader.props) do
-        if prop.draw then prop:draw() end
+        prop:draw()
     end
 end
 

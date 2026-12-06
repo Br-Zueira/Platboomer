@@ -6,7 +6,7 @@ level.layout = {
 }
 
 level.props = {
-    { id = "67", x = 160, y = 0, orientation = 0, data = { print="Test prop" } }
+    { id = 1, x = 128, y = -32, orientation = 0, data = {} }
 }
 
 return level
