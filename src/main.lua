@@ -1,6 +1,7 @@
 local Player = require("modules.player")
 local Camera = require("modules.camera")
 local Tile = require("modules.tile")
+local Bullet = require("modules.bullet")
 
 local player = {}
 local camera = {}
@@ -11,16 +12,54 @@ function love.load()
     love.physics.setMeter(32)
     World = love.physics.newWorld(0, 9.81 * 32, true)
 
+    World:setCallbacks(
+        nil, nil, nil,
+        function(a, b) -- Postsolve
+            local aProp = a:getUserData()
+            local bProp = b:getUserData()
+
+            if aProp.type == "Bullet" then
+                aProp:explode()
+            elseif bProp.type == "Bullet" then
+                bProp:explode()
+            end
+        end
+    )
+
     player = Player.new(0, 0)
     camera = Camera.new()
     tile = Tile.new(0, 128)
 end
 
 function love.update(dt)
+    -- Window dimensions
     VW, VH = love.graphics.getDimensions()
+
     World:update(dt)
     player:update(dt)
+
+    for i = #Bullet.bulletList, 1, -1 do
+        local b = Bullet.bulletList[i]
+        b:update(dt)
+        if b.dead then b:destroy() end
+    end
+
     camera:update(player)
+end
+
+function love.mousepressed(x, y, button)
+    -- Shoot
+    if button == 1 then
+        -- Find out direction (in rads) to shoot
+        local mouseX = camera.x + x
+        local mouseY = camera.y + y
+        local dx = mouseX - player.x
+        local dy = mouseY - player.y
+        local angle = math.atan2(dy, dx)
+
+        -- FIRE IN THE HOLE!
+        Bullet.new(player.x, player.y, angle)
+    end
 end
 
 function love.draw()
@@ -30,5 +69,8 @@ function love.draw()
         love.graphics.translate(-camera.x, -camera.y)
         player:draw()
         tile:draw()
+        for _, b in ipairs(Bullet.bulletList) do
+            b:draw()
+        end
     love.graphics.pop()
 end

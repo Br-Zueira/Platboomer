@@ -15,6 +15,7 @@ function Player.new(x, y)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     self.fixture:setUserData(self)
+    self.fixture:setCategory(2)
     return self
 end
 
@@ -31,10 +32,9 @@ function Player:draw()
 end
 
 function Player:destroy()
-    self.body:destroy()
+    if self.body then self.body:destroy() end
     self.body = nil
     self.fixture = nil
-    self.shape:destroy()
     self.shape = nil
 end
 

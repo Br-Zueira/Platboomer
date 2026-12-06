@@ -3,7 +3,9 @@ local Bullet = {
     speed = 100, direction = 0,
     width = 8, height = 8,
     blastRadius = 10, color = {1.0, 1.0, 0.0, 1.0},
-    type = "Bullet"
+    lifeTime = 10, timer = 0,
+    type = "Bullet", dead = false,
+    blastPower = 1000
 }
 Bullet.__index = Bullet
 
@@ -19,17 +21,25 @@ function Bullet.new(x, y, direction)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     self.fixture:setUserData(self)
+    self.fixture:setCategory(3)
+    self.fixture:setMask(2)
 
     -- Calculates trajectory
-    local radDir = math.rad(self.direction)
-    local sinDir = math.sin(radDir)
-    local cosDir = math.cos(radDir)
-    local dirVector = {cosDir, sinDir}
-    self.body:applyLinearImpulse(dirVector * self.speed)
+    local sinDir = math.sin(direction)
+    local cosDir = math.cos(direction)
+    self.body:applyLinearImpulse(cosDir * self.speed, sinDir * self.speed)
 
     -- Inserts bullet into bulletList
     table.insert(Bullet.bulletList, self)
     return self
+end
+
+function Bullet:update(dt)
+    self.x, self.y = self.body:getPosition()
+    self.timer = self.timer + dt
+    if self.timer >= self.lifeTime then
+        self.dead = true
+    end
 end
 
 function Bullet:explode()
@@ -51,22 +61,23 @@ function Bullet:explode()
             if body:getType() ~= "dynamic" or body == self.body then return true end
 
             -- Distances
-            local dx = body.x - self.x
-            local dy = body.y - self.y
+            local bx, by = body:getPosition()
+            local dx = bx - self.x
+            local dy = by - self.y
             local distance = math.sqrt(dx*dx + dy*dy)
 
             -- Avoids division by zero and avoids negative speed
-            if distance == 0 or distance > blastRadiusPx then return end
+            if distance == 0 or distance > blastRadiusPx then return true end
 
             -- Normalize distances
             local nx = dx/distance
             local ny = dy/distance
 
             -- Quadratic formula to calculate speed
-            local speed = 1.0 - distance / blastRadiusPx
+            local speed = (1.0 - distance / blastRadiusPx) * self.blastPower
 
             -- Kaboom!
-            World:applyLinearImpulse({nx, ny} * speed)
+            body:applyLinearImpulse(nx * speed, ny * speed)
             return true
         end
     )
@@ -74,14 +85,17 @@ end
 
 function Bullet:draw()
     love.graphics.setColor(self.color)
-    love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
+    love.graphics.rectangle("fill",
+        self.x - self.width/2,
+        self.y - self.height/2,
+        self.width, self.height
+    )
 end
 
 function Bullet:destroy()
-    self.body:destroy()
+    if self.body then self.body:destroy() end
     self.body = nil
     self.fixture = nil
-    self.shape:destroy()
     self.shape = nil
     for i = #Bullet.bulletList, 1, -1 do
         if Bullet.bulletList[i] == self then
@@ -90,3 +104,5 @@ function Bullet:destroy()
         end
     end
 end
+
+return Bullet

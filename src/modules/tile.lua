@@ -27,10 +27,9 @@ function Tile:draw()
 end
 
 function Tile:destroy()
-    self.body:destroy()
+    if self.body then self.body:destroy() end
     self.body = nil
     self.fixture = nil
-    self.shape:destroy()
     self.shape = nil
 end
 
