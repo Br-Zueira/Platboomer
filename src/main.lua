@@ -2,6 +2,7 @@ local Player = require("modules.player")
 local Camera = require("modules.camera")
 local Tile = require("modules.tile")
 local Bullet = require("modules.bullet")
+local levelLoader = require("modules.levelLoader")
 
 local player = {}
 local camera = {}
@@ -28,7 +29,8 @@ function love.load()
 
     player = Player.new(0, 0)
     camera = Camera.new()
-    tile = Tile.new(0, 128)
+    
+    levelLoader.loadLevel("lev1", player, Bullet.bulletList)
 end
 
 function love.update(dt)
@@ -43,6 +45,8 @@ function love.update(dt)
         b:update(dt)
         if b.dead then b:destroy() end
     end
+
+    levelLoader.update(dt)
 
     camera:update(player)
 end
@@ -68,7 +72,7 @@ function love.draw()
     love.graphics.push()
         love.graphics.translate(-camera.x, -camera.y)
         player:draw()
-        tile:draw()
+        levelLoader.draw()
         for _, b in ipairs(Bullet.bulletList) do
             b:draw()
         end

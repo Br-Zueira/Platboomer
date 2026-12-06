@@ -12,6 +12,7 @@ function Player.new(x, y)
     self.y = y
     self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
     self.body:setUserData(self)
+    self.body:setFixedRotation(true)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     self.fixture:setUserData(self)

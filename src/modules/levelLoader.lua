@@ -1,0 +1,59 @@
+local tile = require("modules.tile")
+
+local levelLoader = {}
+
+levelLoader.tiles = {}
+levelLoader.props = {}
+
+function levelLoader.loadLevel(levelname, player, bulletList)
+    local meter = love.physics.getMeter()
+    local level = require("maps." .. levelname)
+
+    -- Unload existing level
+    for _, prop in ipairs(levelLoader.props) do
+        prop:delete()
+    end
+
+    for _, tile in ipairs(levelLoader.tiles) do
+        tile:delete()
+    end
+
+    for _, bullet in ipairs(bulletList) do
+        bullet.dead = true
+    end
+
+    levelLoader.props = {}
+    levelLoader.tiles = {}
+
+    for i = 1, #level.layout, 1 do
+        for j = 1, #level.layout[i], 1 do
+            local id = level.layout[i][j]
+            local x = (j - 1) * meter
+            local y = (i - 1) * meter
+            if id == 1 then
+                local t = tile.new(x, y)
+                table.insert(levelLoader.tiles, t)
+            elseif id == 2 then
+                player.body:setLinearVelocity(0, 0)
+                player.body:setPosition(x, y)
+            end
+        end
+    end
+end
+
+function levelLoader.update(dt)
+    for _, prop in ipairs(levelLoader.props) do
+        if prop.update then prop.update(dt) end
+    end
+end
+
+function levelLoader.draw()
+    for _, tile in ipairs(levelLoader.tiles) do
+        tile:draw()
+    end
+    for _, prop in ipairs(levelLoader.props) do
+        if prop.draw then prop:draw() end
+    end
+end
+
+return levelLoader
