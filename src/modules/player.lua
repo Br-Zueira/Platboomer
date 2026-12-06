@@ -2,7 +2,8 @@ local Player = {
     x = 0, y = 0,
     width = 32, height = 64,
     color = {0.0, 1.0, 0.0, 1.0},
-    type = "Player"
+    type = "Player", walkSpeed = 2048,
+    maxWalkSpeed = 256
 }
 Player.__index = Player
 
@@ -22,6 +23,14 @@ end
 
 function Player:update(dt)
     self.x, self.y = self.body:getPosition()
+
+    local vx, vy = self.body:getLinearVelocity()
+
+    if love.keyboard.isDown("left", "a") and vx > -self.maxWalkSpeed then
+        self.body:applyForce(-self.walkSpeed, 0)
+    elseif love.keyboard.isDown("right", "d") and vx < self.maxWalkSpeed then
+        self.body:applyForce(self.walkSpeed, 0)
+    end
 end
 
 function Player:draw()
