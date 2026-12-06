@@ -1,7 +1,8 @@
 local Player = {
     x = 0, y = 0,
     width = 32, height = 64,
-    color = {0.0, 1.0, 0.0, 1.0}
+    color = {0.0, 1.0, 0.0, 1.0},
+    type = "Player"
 }
 Player.__index = Player
 
@@ -10,8 +11,10 @@ function Player.new(x, y)
     self.x = x
     self.y = y
     self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
+    self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
+    self.fixture:setUserData(self)
     return self
 end
 
