@@ -30,15 +30,35 @@ function levelLoader.loadLevel(levelname, player, bulletList)
     levelLoader.tiles = {}
 
     for i = 1, #level.layout, 1 do
-        for j = 1, #level.layout[i], 1 do
-            local id = level.layout[i][j]
-            local x = (j - 1) * meter
-            local y = (i - 1) * meter
+        local row = level.layout[i]
+        local j = 1
+        while j <= #row do
+            local id = row[j]
+
             if id == 1 then
-                table.insert(levelLoader.tiles, tile.new(x, y))
+                local startCol = j
+                while j <= #row and row[j] == 1 do
+                    j = j + 1
+                end
+                local endCol = j - 1
+                local numTiles = (endCol - startCol + 1)
+
+                local width = meter * numTiles
+                local height = meter
+                local x = ((startCol - 1) * meter) - (width/2)
+                local y = ((i - 1) * meter) - (height/2)
+
+                table.insert(levelLoader.tiles, tile.new(x, y, width, height))
             elseif id == 2 then
                 player.body:setLinearVelocity(0, 0)
+
+                local x = (j - 1) * meter
+                local y = (i - 1) * meter
+
                 player.body:setPosition(x, y)
+                j = j + 1
+            else
+                j = j + 1
             end
         end
     end

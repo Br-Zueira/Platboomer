@@ -6,10 +6,12 @@ local Tile = {
 }
 Tile.__index = Tile
 
-function Tile.new(x, y)
+function Tile.new(x, y, width, height)
     local self = setmetatable({}, Tile)
     self.x = x
     self.y = y
+    if width then self.width = width end
+    if height then self.height = height end
     self.body = love.physics.newBody(World, self.x, self.y, "static")
     self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
