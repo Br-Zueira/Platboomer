@@ -1,5 +1,6 @@
 local tile = require("modules.tile")
 local registry = require("modules.registry")
+local fireball = require("modules.fireball")
 
 local levelLoader = {}
 
@@ -41,6 +42,8 @@ function levelLoader.loadLevel(levelid)
     end
 
     levelLoader.bulletClear()
+
+    fireball.killAll()
 
     levelLoader.props = {}
     levelLoader.tiles = {}

@@ -3,6 +3,7 @@ local Camera = require("modules.camera")
 local Bullet = require("modules.bullet")
 local levelLoader = require("modules.levelLoader")
 local registry = require("modules.registry")
+local fireball = require("modules.fireball")
 
 local player = {}
 local camera = {}
@@ -52,6 +53,8 @@ function love.update(dt)
 
     levelLoader.update(dt)
 
+    fireball.updateAll(dt)
+
     camera:update(player)
 end
 
@@ -80,6 +83,8 @@ function love.draw()
         for _, b in ipairs(Bullet.bulletList) do
             b:draw()
         end
+
+        fireball.drawAll()
     love.graphics.pop()
 
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)

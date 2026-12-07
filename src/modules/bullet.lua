@@ -10,6 +10,7 @@ local Bullet = {
 Bullet.__index = Bullet
 
 local levelLoader = require("modules.levelLoader")
+local fireball = require("modules.fireball")
 
 Bullet.bulletList = {}
 
@@ -50,6 +51,8 @@ function Bullet:explode()
 
     -- Converts from meters to pixels
     local blastRadiusPx = self.blastRadius * love.physics.getMeter()
+
+    fireball.new(self.x, self.y, blastRadiusPx)
 
     -- Get all fixtures in a square
     World:queryBoundingBox(
