@@ -27,13 +27,23 @@ function Fireball:update(dt)
         return
     end
 
-    self.radius = math.min(1, self.timer / self.grow) * self.blastRadius
-    self.opacity = math.max(0, math.min(0.75, self.fade - (self.timer - self.grow)))
+    self.radius = math.min(1, self.timer / self.grow) * (self.blastRadius * 0.75)
+    self.opacity = math.max(0, math.min(0.5, self.fade - (self.timer - self.grow)))
 end
 
 function Fireball:draw()
+    love.graphics.setBlendMode("add")
+
     love.graphics.setColor(1.0, 0.0, 0.0, self.opacity)
     love.graphics.circle("fill", self.x, self.y, self.radius)
+
+    love.graphics.setColor(1.0, 0.5, 0.0, self.opacity)
+    love.graphics.circle("fill", self.x, self.y, self.radius * 2/3)
+
+    love.graphics.setColor(1.0, 1.0, 0.0, self.opacity)
+    love.graphics.circle("fill", self.x, self.y, self.radius * 1/3)
+
+    love.graphics.setBlendMode("alpha")
 end
 
 function Fireball:delete()
