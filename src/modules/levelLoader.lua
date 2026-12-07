@@ -45,15 +45,15 @@ function levelLoader.loadLevel(levelname, player, bulletList)
 
                 local width = meter * numTiles
                 local height = meter
-                local x = ((startCol - 1) * meter) - (width/2)
-                local y = ((i - 1) * meter) - (height/2)
+                local x = ((startCol - 1) * meter) + (width/2)
+                local y = ((i - 1) * meter) + (height/2)
 
                 table.insert(levelLoader.tiles, tile.new(x, y, width, height))
             elseif id == 2 then
                 player.body:setLinearVelocity(0, 0)
 
                 local x = (j - 1) * meter
-                local y = (i - 1) * meter
+                local y = (i - 1) * meter + 2
 
                 player.body:setPosition(x, y)
                 j = j + 1
