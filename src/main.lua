@@ -1,13 +1,10 @@
 local Player = require("modules.player")
 local Camera = require("modules.camera")
-local Tile = require("modules.tile")
 local Bullet = require("modules.bullet")
 local levelLoader = require("modules.levelLoader")
 
 local player = {}
 local camera = {}
-
-local tile = {}
 
 function love.load()
     love.physics.setMeter(32)
@@ -30,7 +27,7 @@ function love.load()
     player = Player.new(0, 0)
     camera = Camera.new()
     
-    levelLoader.loadLevel("lev1", player, Bullet.bulletList)
+    levelLoader.loadLevel("lev1", player)
 end
 
 function love.update(dt)
@@ -45,6 +42,8 @@ function love.update(dt)
         b:update(dt)
         if b.dead then b:destroy() end
     end
+
+    if player.dead then player:kill() end
 
     levelLoader.update(dt)
 
@@ -77,4 +76,16 @@ function love.draw()
             b:draw()
         end
     love.graphics.pop()
+
+    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
+    love.graphics.print("Deaths: " .. player.deaths, 10, 10)
+
+    if love.keyboard.isDown("f1") then
+        local fontHeight = love.graphics.getFont():getHeight()
+        love.graphics.print(
+            "X: " .. math.floor(player.x) ..
+            " Y: " .. math.floor(player.y),
+            10, 10 + fontHeight
+        )
+    end
 end

@@ -3,9 +3,11 @@ local Player = {
     width = 32, height = 64,
     color = {0.0, 1.0, 0.0, 1.0},
     type = "Player", walkSpeed = 2048,
-    maxWalkSpeed = 512
+    maxWalkSpeed = 512, deaths = 0
 }
 Player.__index = Player
+
+local levelLoader = require("modules.levelLoader")
 
 function Player.new(x, y)
     local self = setmetatable({}, Player)
@@ -31,6 +33,8 @@ function Player:update(dt)
     elseif love.keyboard.isDown("right", "d") and vx < self.maxWalkSpeed then
         self.body:applyForce(self.walkSpeed, 0)
     end
+
+    if self.y > levelLoader.levelHeight + love.physics:getMeter() * 3 then self.dead = true end
 end
 
 function Player:draw()
@@ -46,6 +50,12 @@ function Player:destroy()
     self.body = nil
     self.fixture = nil
     self.shape = nil
+end
+
+function Player:kill()
+    self.dead = false
+    self.deaths = self.deaths + 1
+    levelLoader.loadLevel(levelLoader.loadedLevel, self)
 end
 
 return Player

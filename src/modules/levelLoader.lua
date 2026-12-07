@@ -1,28 +1,33 @@
 local tile = require("modules.tile")
+local bullet = require("modules.bullet")
 
 local levelLoader = {}
 
 levelLoader.tiles = {}
 levelLoader.props = {}
+levelLoader.loadedLevel = ""
+levelLoader.levelHeight = 0
 
 levelLoader.constructors = {
     [1] = require("props.crate")
 }
 
-function levelLoader.loadLevel(levelname, player, bulletList)
+function levelLoader.loadLevel(levelname, player)
     local meter = love.physics.getMeter()
     local level = require("maps." .. levelname)
 
+    levelLoader.loadedLevel = levelname
+
     -- Unload existing level
     for _, prop in ipairs(levelLoader.props) do
-        prop:delete()
+        prop:destroy()
     end
 
     for _, tile in ipairs(levelLoader.tiles) do
-        tile:delete()
+        tile:destroy()
     end
 
-    for _, bullet in ipairs(bulletList) do
+    for _, bullet in ipairs(bullet.bulletList) do
         bullet.dead = true
     end
 
@@ -61,6 +66,7 @@ function levelLoader.loadLevel(levelname, player, bulletList)
                 j = j + 1
             end
         end
+        levelLoader.levelHeight = i * meter
     end
 
     for _, prop in ipairs(level.props) do
