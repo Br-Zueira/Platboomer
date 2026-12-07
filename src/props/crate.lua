@@ -13,7 +13,7 @@ function Crate.new(x, y)
     self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
     self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
-    self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
+    self.fixture = love.physics.newFixture(self.body, self.shape, 5.0)
     self.fixture:setUserData(self)
     return self
 end
