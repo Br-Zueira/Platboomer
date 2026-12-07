@@ -9,6 +9,8 @@ local Bullet = {
 }
 Bullet.__index = Bullet
 
+local levelLoader = require("modules.levelLoader")
+
 Bullet.bulletList = {}
 
 function Bullet.new(x, y, direction)
@@ -57,9 +59,6 @@ function Bullet:explode()
             -- Get the body from the fixture
             local body = fixture:getBody()
 
-            -- Only applies speed to dynamic bodies that arent the bullet itseld
-            if body:getType() ~= "dynamic" or body == self.body then return true end
-
             -- Distances
             local bx, by = body:getPosition()
             local dx = bx - self.x
@@ -68,6 +67,15 @@ function Bullet:explode()
 
             -- Avoids division by zero and avoids negative speed
             if distance == 0 or distance > blastRadiusPx then return true end
+
+            local other = body:getUserData()
+            if other.type and other.type == "Explodeme" then
+                levelLoader.gotonext = true
+                return true
+            end
+
+            -- Only applies speed to dynamic bodies that arent the bullet itseld
+            if body:getType() ~= "dynamic" or body == self.body then return true end
 
             -- Normalize distances
             local nx = dx/distance
@@ -102,6 +110,12 @@ function Bullet:destroy()
             table.remove(Bullet.bulletList, i)
             break
         end
+    end
+end
+
+function Bullet:clearAll()
+    for _, b in ipairs(Bullet.bulletList) do
+        b.dead = true
     end
 end
 

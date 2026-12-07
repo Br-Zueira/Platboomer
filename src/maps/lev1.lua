@@ -45,6 +45,8 @@ level.props = {
     { id = 1, x = 1953, y = -256, orientation = 0, data = {} },
     { id = 1, x = 1953, y = -288, orientation = 0, data = {} },
     { id = 1, x = 1953, y = -320, orientation = 0, data = {} },
+
+    { id = 2, x = 2400, y = -64, orientation = 0, data = {} },
 }
 
 return level

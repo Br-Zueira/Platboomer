@@ -1,22 +1,35 @@
 local tile = require("modules.tile")
-local bullet = require("modules.bullet")
+local registry = require("modules.registry")
 
 local levelLoader = {}
 
 levelLoader.tiles = {}
 levelLoader.props = {}
-levelLoader.loadedLevel = ""
+levelLoader.loadedLevel = 0
 levelLoader.levelHeight = 0
+levelLoader.gotonext = false
+levelLoader.bulletClear = function() end
 
 levelLoader.constructors = {
-    [1] = require("props.crate")
+    [1] = require("props.crate"),
+    [2] = require("props.explodeme")
 }
 
-function levelLoader.loadLevel(levelname, player)
+levelLoader.levelSchema = {
+    [1] = "lev1"
+}
+
+function levelLoader.init(bulletClear)
+    levelLoader.bulletClear = bulletClear
+end
+
+function levelLoader.loadLevel(levelid)
+    local levelname = levelLoader.levelSchema[levelid]
+
     local meter = love.physics.getMeter()
     local level = require("maps." .. levelname)
 
-    levelLoader.loadedLevel = levelname
+    levelLoader.loadedLevel = levelid
 
     -- Unload existing level
     for _, prop in ipairs(levelLoader.props) do
@@ -27,9 +40,7 @@ function levelLoader.loadLevel(levelname, player)
         tile:destroy()
     end
 
-    for _, bullet in ipairs(bullet.bulletList) do
-        bullet.dead = true
-    end
+    levelLoader.bulletClear()
 
     levelLoader.props = {}
     levelLoader.tiles = {}
@@ -55,12 +66,12 @@ function levelLoader.loadLevel(levelname, player)
 
                 table.insert(levelLoader.tiles, tile.new(x, y, width, height))
             elseif id == 2 then
-                player.body:setLinearVelocity(0, 0)
+                registry.player.body:setLinearVelocity(0, 0)
 
                 local x = (j - 1) * meter
                 local y = (i - 1) * meter + 2
 
-                player.body:setPosition(x, y)
+                registry.player.body:setPosition(x, y)
                 j = j + 1
             else
                 j = j + 1
@@ -77,9 +88,26 @@ function levelLoader.loadLevel(levelname, player)
     end
 end
 
+function levelLoader.nextLevel()
+    levelLoader.gotonext = false
+
+    local nextId = levelLoader.loadedLevel + 1
+    if levelLoader.levelSchema[nextId] then
+        levelLoader.loadLevel(nextId)
+    else
+        print("You won!")
+        levelLoader.loadLevel(1)
+    end
+end
+
 function levelLoader.update(dt)
     for _, prop in ipairs(levelLoader.props) do
         if prop.update then prop:update(dt) end
+    end
+
+    if levelLoader.gotonext then
+        levelLoader.gotonext = false
+        levelLoader.nextLevel()
     end
 end
 

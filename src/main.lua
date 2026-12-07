@@ -2,6 +2,7 @@ local Player = require("modules.player")
 local Camera = require("modules.camera")
 local Bullet = require("modules.bullet")
 local levelLoader = require("modules.levelLoader")
+local registry = require("modules.registry")
 
 local player = {}
 local camera = {}
@@ -26,8 +27,12 @@ function love.load()
 
     player = Player.new(0, 0)
     camera = Camera.new()
-    
-    levelLoader.loadLevel("lev1", player)
+
+    registry.player = player
+
+    levelLoader.init(Bullet.clearAll)
+
+    levelLoader.loadLevel(1)
 end
 
 function love.update(dt)

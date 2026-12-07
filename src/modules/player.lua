@@ -55,7 +55,7 @@ end
 function Player:kill()
     self.dead = false
     self.deaths = self.deaths + 1
-    levelLoader.loadLevel(levelLoader.loadedLevel, self)
+    levelLoader.loadLevel(levelLoader.loadedLevel)
 end
 
 return Player
