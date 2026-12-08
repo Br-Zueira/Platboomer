@@ -71,12 +71,17 @@ function levelLoader.loadLevel(levelid)
 
                 table.insert(levelLoader.tiles, tile.new(x, y, width, height))
             elseif id == 2 then
+                -- Kills momentum
                 registry.player.body:setLinearVelocity(0, 0)
 
+                -- Sets player coordinates to spawnpoint
                 local x = (j - 1) * meter
                 local y = (i - 1) * meter + 2
-
                 registry.player.body:setPosition(x, y)
+
+                -- Resets shooting cooldown when entering a level
+                registry.player.timer = registry.player.cooldown
+
                 j = j + 1
             else
                 j = j + 1
