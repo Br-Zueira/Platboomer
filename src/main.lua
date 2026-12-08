@@ -14,7 +14,7 @@ local paused = false
 -- Manages the "freezing" after passing level
 local timertonext = 1
 
-function love.load()
+function love.load(args)
     love.physics.setMeter(32)
     World = love.physics.newWorld(0, 9.81 * 32, true)
 
@@ -39,7 +39,17 @@ function love.load()
 
     levelLoader.init(Bullet.clearAll)
 
-    levelLoader.loadLevel(1)
+    -- Lets start in a specific level with the argument "level=X", if ommited default level is 1
+    local levelToLoad = 1
+    for _, arg in ipairs(args) do
+        local level = string.match(arg, "level=(%d+)")
+        local levelId = tonumber(level)
+        if levelId then
+            levelToLoad = levelId
+        end
+    end
+
+    levelLoader.loadLevel(levelToLoad)
 end
 
 function love.update(dt)
