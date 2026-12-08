@@ -155,20 +155,24 @@ function love.draw()
 
         -- Cooldown feedback
         local indicatorRadius = 8
-        local borderRadius = 2
         local margin = 16
-        local changeFactor = 0.75
-        local t = player.cooldown > 0 and 1 - ((player.timer / player.cooldown) * changeFactor) or 0
+        local startAngle = 270
 
-        -- Outer circle if next shoot is ready
-        if t == 1 then
-            love.graphics.setColor(1.0, 0.0, 0.0, 1.0)
-            love.graphics.circle("fill", player.x, player.y - player.height/2 - indicatorRadius - margin, indicatorRadius + borderRadius)
-        end
+        -- How much filled is the arc
+        local t = player.cooldown > 0 and 1 - (player.timer / player.cooldown) or 1
 
-        -- Circle that indicates how charged is the next shot
-        love.graphics.setColor(t, t, 1 - changeFactor, 1.0)
-        love.graphics.circle("fill", player.x, player.y - player.height/2 - indicatorRadius - margin, indicatorRadius)
+        local x = player.x
+        local y = player.y - player.height/2 - indicatorRadius - margin
+
+        love.graphics.setColor(0.25, 0.25, 0.25, 0.8)
+        love.graphics.circle("fill", x, y, indicatorRadius)
+
+        -- Arc that indicates how charged is the next shot
+        love.graphics.setColor(1.0, 0.0, 0.0, 1.0)
+        love.graphics.arc(
+            "fill", x, y, indicatorRadius,
+            math.rad(startAngle), math.rad(t * 360 + startAngle)
+        )
     love.graphics.pop()
 
     -- Passing level feedback
