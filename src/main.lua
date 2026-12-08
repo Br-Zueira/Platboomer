@@ -136,14 +136,39 @@ function love.draw()
 
     -- Renders the world (deslocated by camera so player is always centralized)
     love.graphics.push()
+        -- Make sure the player is centralizes
         love.graphics.translate(-camera.x, -camera.y)
+
+        -- Draws player
         player:draw()
+
+        -- Draws all tiles and props
         levelLoader.draw()
+
+        -- Draws all bullets
         for _, b in ipairs(Bullet.bulletList) do
             b:draw()
         end
 
+        -- Draw all fireballs (duh)
         fireball.drawAll()
+
+        -- Cooldown feedback
+        local indicatorRadius = 8
+        local borderRadius = 2
+        local margin = 16
+        local changeFactor = 0.75
+        local t = player.cooldown > 0 and 1 - ((player.timer / player.cooldown) * changeFactor) or 0
+
+        -- Outer circle if next shoot is ready
+        if t == 1 then
+            love.graphics.setColor(1.0, 0.0, 0.0, 1.0)
+            love.graphics.circle("fill", player.x, player.y - player.height/2 - indicatorRadius - margin, indicatorRadius + borderRadius)
+        end
+
+        -- Circle that indicates how charged is the next shot
+        love.graphics.setColor(t, t, 1 - changeFactor, 1.0)
+        love.graphics.circle("fill", player.x, player.y - player.height/2 - indicatorRadius - margin, indicatorRadius)
     love.graphics.pop()
 
     -- Passing level feedback
@@ -154,13 +179,15 @@ function love.draw()
 
     -- Pause screen
     if paused then
+        -- Overlay to show its paused
         love.graphics.setColor(0.1, 0.1, 0.1, 0.5)
         love.graphics.rectangle("fill", 0, 0, VW, VH)
 
-        love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
+        -- "Paused" text
         local text  = "Paused"
         local textWidth = font:getWidth(text)
-        love.graphics.print("Paused", VW/2 - textWidth/2, VH/2 - fontHeight/2)
+        love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
+        love.graphics.print(text, VW/2 - textWidth/2, VH/2 - fontHeight/2)
     end
 
     -- Death counter
