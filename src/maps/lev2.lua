@@ -8,7 +8,7 @@ level.layout = {
 }
 
 level.props = {
-
+    { id = 3, x = 64, y = -64, orientation = 90, data = {} }
 }
 
 return level

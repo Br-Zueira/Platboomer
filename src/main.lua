@@ -29,6 +29,12 @@ function love.load(args)
             elseif bProp.type == "Bullet" then
                 bProp:explode()
             end
+
+            if aProp.type == "Player" and bProp.isLethal then
+                aProp.dead = true
+            elseif aProp.isLethal and bProp.type == "Player" then
+                bProp.dead = true
+            end
         end
     )
 
