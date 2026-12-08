@@ -3,7 +3,8 @@ local Player = {
     width = 32, height = 64,
     color = {0.0, 1.0, 0.0, 1.0},
     type = "Player", walkSpeed = 2048,
-    maxWalkSpeed = 512, deaths = 0
+    maxWalkSpeed = 512, deaths = 0,
+    cooldown = 0.5, timer = 0
 }
 Player.__index = Player
 
@@ -35,6 +36,8 @@ function Player:update(dt)
     end
 
     if self.y > levelLoader.levelHeight + love.physics:getMeter() * 3 then self.dead = true end
+
+    self.timer = math.max(0, self.timer - dt)
 end
 
 function Player:draw()

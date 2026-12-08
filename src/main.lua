@@ -65,8 +65,11 @@ end
 function love.mousepressed(x, y, button)
     -- Shoot
     if button == 1 then
-        -- Dont shoot when paused (duh)
-        if paused then return end
+        -- Dont shoot when paused (duh) or if player cooldown hasnt zeroed yet
+        if paused or player.timer > 0 then return end
+
+        -- Resets cooldown
+        player.timer = player.cooldown
 
         -- Find out directcotationion (in rads) to shoot
         local mouseX = camera.x + x
