@@ -8,6 +8,8 @@ local fireball = require("modules.fireball")
 local player = {}
 local camera = {}
 
+local paused = false
+
 function love.load()
     love.physics.setMeter(32)
     World = love.physics.newWorld(0, 9.81 * 32, true)
@@ -40,6 +42,8 @@ function love.update(dt)
     -- Window dimensions
     VW, VH = love.graphics.getDimensions()
 
+    if paused then return end
+
     World:update(dt)
     player:update(dt)
 
@@ -61,7 +65,10 @@ end
 function love.mousepressed(x, y, button)
     -- Shoot
     if button == 1 then
-        -- Find out direction (in rads) to shoot
+        -- Dont shoot when paused (duh)
+        if paused then return end
+
+        -- Find out directcotationion (in rads) to shoot
         local mouseX = camera.x + x
         local mouseY = camera.y + y
         local dx = mouseX - player.x
@@ -73,7 +80,17 @@ function love.mousepressed(x, y, button)
     end
 end
 
+function love.keypressed(key)
+    -- Pauses and unpauses game
+    if key == "escape" or key == "p" then
+        paused = not paused
+    end
+end
+
 function love.draw()
+    local font = love.graphics.getFont()
+    local fontHeight = font:getHeight()
+
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
 
     love.graphics.push()
@@ -87,11 +104,20 @@ function love.draw()
         fireball.drawAll()
     love.graphics.pop()
 
+    if paused then
+        love.graphics.setColor(0.1, 0.1, 0.1, 0.5)
+        love.graphics.rectangle("fill", 0, 0, VW, VH)
+
+        love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
+        local text  = "Paused"
+        local textWidth = font:getWidth(text)
+        love.graphics.print("Paused", VW/2 - textWidth/2, VH/2 - fontHeight/2)
+    end
+
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
     love.graphics.print("Deaths: " .. player.deaths, 10, 10)
 
     if love.keyboard.isDown("f1") then
-        local fontHeight = love.graphics.getFont():getHeight()
         love.graphics.print(
             "X: " .. math.floor(player.x) ..
             " Y: " .. math.floor(player.y),
