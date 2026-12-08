@@ -113,6 +113,13 @@ function love.keypressed(key)
     -- Pauses and unpauses game
     if key == "escape" or key == "p" then
         paused = not paused
+    elseif (key == "u" or key == "r") and not levelLoader.gotonext then
+        -- Quick "reset" button 
+        -- U from seppuku, not using S because its glued on A and D, 
+        -- And R because its intuitive, "Reset"
+        -- Also not letting player reset while changing levels
+        paused = false -- Unpauses
+        player:kill()
     end
 end
 
