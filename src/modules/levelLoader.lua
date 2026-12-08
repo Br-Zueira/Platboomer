@@ -107,11 +107,6 @@ function levelLoader.update(dt)
     for _, prop in ipairs(levelLoader.props) do
         if prop.update then prop:update(dt) end
     end
-
-    if levelLoader.gotonext then
-        levelLoader.gotonext = false
-        levelLoader.nextLevel()
-    end
 end
 
 function levelLoader.draw()

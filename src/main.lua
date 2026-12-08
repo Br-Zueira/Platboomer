@@ -8,7 +8,11 @@ local fireball = require("modules.fireball")
 local player = {}
 local camera = {}
 
+-- Pauses game (duh)
 local paused = false
+
+-- Manages the "freezing" after passing level
+local timertonext = 1
 
 function love.load()
     love.physics.setMeter(32)
@@ -44,22 +48,34 @@ function love.update(dt)
 
     if paused then return end
 
-    World:update(dt)
-    player:update(dt)
+    if not levelLoader.gotonext then
+        World:update(dt)
+        player:update(dt)
 
-    for i = #Bullet.bulletList, 1, -1 do
-        local b = Bullet.bulletList[i]
-        b:update(dt)
-        if b.dead then b:destroy() end
+        for i = #Bullet.bulletList, 1, -1 do
+            local b = Bullet.bulletList[i]
+            b:update(dt)
+            if b.dead then b:destroy() end
+        end
+
+        if player.dead then player:kill() end
+
+        levelLoader.update(dt)
+
+        camera:update(player)
     end
-
-    if player.dead then player:kill() end
-
-    levelLoader.update(dt)
 
     fireball.updateAll(dt)
 
-    camera:update(player)
+    -- Passes to next level after a few time
+    if levelLoader.gotonext then
+        timertonext = math.max(0, timertonext - dt)
+        if timertonext == 0 then
+            levelLoader.gotonext = false
+            levelLoader.nextLevel()
+            timertonext = 1
+        end
+    end
 end
 
 function love.mousepressed(x, y, button)
@@ -91,11 +107,11 @@ function love.keypressed(key)
 end
 
 function love.draw()
+    -- Font data
     local font = love.graphics.getFont()
     local fontHeight = font:getHeight()
 
-    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
-
+    -- Renders the world (deslocated by camera so player is always centralized)
     love.graphics.push()
         love.graphics.translate(-camera.x, -camera.y)
         player:draw()
@@ -107,6 +123,13 @@ function love.draw()
         fireball.drawAll()
     love.graphics.pop()
 
+    -- Passing level feedback
+    if levelLoader.gotonext then
+        love.graphics.setColor(1.0, 0.0, 0.0, 0.25)
+        love.graphics.rectangle("fill", 0, 0, VW, VH)
+    end
+
+    -- Pause screen
     if paused then
         love.graphics.setColor(0.1, 0.1, 0.1, 0.5)
         love.graphics.rectangle("fill", 0, 0, VW, VH)
@@ -117,9 +140,11 @@ function love.draw()
         love.graphics.print("Paused", VW/2 - textWidth/2, VH/2 - fontHeight/2)
     end
 
+    -- Death counter
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
     love.graphics.print("Deaths: " .. player.deaths, 10, 10)
 
+    -- Coordinate printer (helps debugging)
     if love.keyboard.isDown("f1") then
         love.graphics.print(
             "X: " .. math.floor(player.x) ..
