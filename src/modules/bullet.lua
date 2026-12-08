@@ -84,7 +84,7 @@ function Bullet:explode()
             local nx = dx/distance
             local ny = dy/distance
 
-            -- Quadratic formula to calculate speed
+            -- Exponential formula to calculate speed
             local t = math.max(0, 1.0 - (distance / blastRadiusPx))
             local curveSharpness = 3
             local speed = self.blastPower * (t ^ curveSharpness)
