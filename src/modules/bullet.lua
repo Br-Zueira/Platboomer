@@ -72,7 +72,7 @@ function Bullet:explode()
             if distance == 0 or distance > blastRadiusPx then return true end
 
             local other = body:getUserData()
-            if other.type and other.type == "Explodeme" then
+            if other.type and other.type == "Explodeme" and distance <= (blastRadiusPx * 0.9) / 3 then -- Must be at one third of the blast radius to be fired
                 levelLoader.gotonext = true
                 return true
             end
