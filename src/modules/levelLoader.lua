@@ -14,12 +14,15 @@ levelLoader.bulletClear = function() end
 levelLoader.constructors = {
     [1] = require("props.crate"),
     [2] = require("props.explodeme"),
-    [3] = require("props.spike")
+    [3] = require("props.spike"),
+    [4] = require("props.pushButton"),
+    [5] = require("props.door")
 }
 
 levelLoader.levelSchema = {
     [1] = "lev1",
-    [2] = "lev2"
+    [2] = "lev2",
+    [3] = "lev3",
 }
 
 function levelLoader.init(bulletClear)
