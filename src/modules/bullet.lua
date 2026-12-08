@@ -5,7 +5,7 @@ local Bullet = {
     blastRadius = 10, color = {1.0, 1.0, 0.0, 1.0},
     lifeTime = 10, timer = 0,
     type = "Bullet", dead = false,
-    blastPower = 1000
+    blastPower = 1500
 }
 Bullet.__index = Bullet
 
@@ -85,7 +85,9 @@ function Bullet:explode()
             local ny = dy/distance
 
             -- Quadratic formula to calculate speed
-            local speed = (1.0 - distance / blastRadiusPx) * self.blastPower
+            local t = math.max(0, 1.0 - (distance / blastRadiusPx))
+            local curveSharpness = 3
+            local speed = self.blastPower * (t ^ curveSharpness)
 
             -- Kaboom!
             body:applyLinearImpulse(nx * speed, ny * speed)
