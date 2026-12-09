@@ -7,15 +7,17 @@ local Door = {
 }
 Door.__index = Door
 
-function Door.new(x, y, _, data)
+function Door.new(x, y, orientation, data)
     local self = setmetatable({}, Door)
     self.x = x
     self.y = y
     if data.width then self.width = data.width end
     if data.height then self.height = data.height end
+    self.orientation = orientation
     self.activatorName = data.activatorName
     self.body = love.physics.newBody(World, self.x, self.y, "static")
     self.body:setUserData(self)
+    self.body:setAngle(math.rad(orientation))
     self.shape = love.physics.newRectangleShape(self.width, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     self.fixture:setUserData(self)
@@ -48,11 +50,17 @@ function Door:draw()
     -- Only draws door if its closed
     if self.activated then return end
 
-    love.graphics.setColor(self.color)
-    love.graphics.rectangle("fill",
-        self.x - self.width/2, self.y - self.height/2,
-        self.width, self.height
-    )
+    -- Rotates love.graphics at any degree so door can be rotated
+    love.graphics.push()
+        love.graphics.translate(self.x, self.y)
+        love.graphics.rotate(math.rad(self.orientation))
+
+        love.graphics.setColor(self.color)
+        love.graphics.rectangle("fill",
+            -self.width/2, -self.height/2,
+            self.width, self.height
+        )
+    love.graphics.pop()
 end
 
 function Door:destroy()
