@@ -72,9 +72,16 @@ function Bullet:explode()
             if distance == 0 or distance > blastRadiusPx then return true end
 
             local other = body:getUserData()
-            if other.type and other.type == "Explodeme" and distance <= (blastRadiusPx * 0.9) / 3 then -- Must be at the yellow sphere (almost be directly hit) to actually trigger the level thing
-                levelLoader.gotonext = true
-                return true
+            if other.type and distance <= (blastRadiusPx * 0.9) / 3 then -- Must be at the yellow sphere (almost be directly hit) to actually trigger the props
+                -- Goal
+                if other.type == "Explodeme" then
+                    levelLoader.gotonext = true
+                    return true
+                -- Button activated by near explosion
+                elseif other.type == "ExplodeButton" then
+                    other:activate()
+                    return true
+                end
             end
 
             -- Only applies speed to dynamic bodies that arent the bullet itseld

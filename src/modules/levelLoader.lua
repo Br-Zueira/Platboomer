@@ -16,7 +16,8 @@ levelLoader.constructors = {
     [2] = require("props.explodeme"),
     [3] = require("props.spike"),
     [4] = require("props.pushButton"),
-    [5] = require("props.door")
+    [5] = require("props.door"),
+    [6] = require("props.explodeButton"),
 }
 
 levelLoader.levelSchema = {
