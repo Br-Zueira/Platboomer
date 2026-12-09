@@ -18,12 +18,14 @@ levelLoader.constructors = {
     [4] = require("props.pushButton"),
     [5] = require("props.door"),
     [6] = require("props.explodeButton"),
+    [7] = require("props.laser"),
 }
 
 levelLoader.levelSchema = {
     [1] = "lev1",
     [2] = "lev2",
     [3] = "lev3",
+    [4] = "lev4",
 }
 
 function levelLoader.init(bulletClear)

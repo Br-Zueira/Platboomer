@@ -1,0 +1,95 @@
+local Laser = {
+    x = 0, y = 0,
+    width = 8, height = 64, middleWidth = 0,
+    color = {1.0, 0.0, 0.0, 1.0}, auraColor = {1.0, 0.0, 0.0, 0.5},
+    type = "Laser", activated = false, isLethal = true,
+    activatorName = ""
+}
+Laser.__index = Laser
+
+function Laser.new(x, y, _, data)
+    local self = setmetatable({}, Laser)
+    self.x = x
+    self.y = y
+    if data.width then self.width = data.width end
+    if data.height then self.height = data.height end
+    self.activatorName = data.activatorName
+    self.body = love.physics.newBody(World, self.x, self.y, "static")
+    self.body:setUserData(self)
+    self.shape = love.physics.newRectangleShape(self.width, self.height)
+    self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
+    self.fixture:setUserData(self)
+    self.fixture:setSensor(true)
+    return self
+end
+
+function Laser:update(dt)
+    -- All existent bodies in the world (duh)
+    local allBodies = World:getBodies()
+
+    -- Copy its activator (found by name) state
+    for _, b in ipairs(allBodies) do
+        local prop = b:getUserData()
+
+        if prop.name == self.activatorName then
+            self.activated = prop.activated
+            break
+        end
+    end
+
+    -- Deactivates laser lethality when laser deactivated
+    self.isLethal = not self.activated
+
+    -- Checks for player contact
+    if not self.isLethal then return end
+    for _, contact in ipairs(self.body:getContacts()) do
+        if contact:isTouching() then
+            local fa, fb = contact:getFixtures()
+            local oa = fa:getUserData()
+            local ob = fb:getUserData()
+
+            if oa.type == "Player" then oa:kill() end
+            if ob.type == "Player" then ob:kill() end
+
+            if oa.type == "Bullet" then oa:explode() end
+            if ob.type == "Bullet" then ob:explode() end
+        end
+    end
+end
+
+function Laser:draw()
+    -- Only draws Laser if its closed
+    if self.activated then return end
+
+    local t = (math.sin(love.timer.getTime() * 5) + 1) / 2 -- between 0 and 1
+    local changer = t * 0.25 + 0.75 -- between 0.75 and 1
+    local auraWidth = self.width + (self.width * changer)
+
+    love.graphics.setColor(self.auraColor)
+    love.graphics.rectangle("fill",
+        self.x - auraWidth/2, self.y - self.height/2,
+        auraWidth, self.height
+    )
+
+    love.graphics.setColor(self.color)
+    love.graphics.rectangle("fill",
+        self.x - self.width/2, self.y - self.height/2,
+        self.width, self.height
+    )
+
+    local middleWidth = self.width * 0.4
+    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
+    love.graphics.rectangle("fill",
+        self.x - middleWidth/2, self.y - self.height/2,
+        middleWidth, self.height
+    )
+end
+
+function Laser:destroy()
+    if self.body then self.body:destroy() end
+    self.body = nil
+    self.fixture = nil
+    self.shape = nil
+end
+
+return Laser
