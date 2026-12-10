@@ -23,7 +23,6 @@ function ExplodeButton.new(x, y, orientation, data)
     self.shape = love.physics.newRectangleShape(self.activationWidth, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     self.fixture:setUserData(self)
-    self.fixture:setSensor(true)
     return self
 end
 

@@ -8,6 +8,8 @@ local fireball = require("modules.fireball")
 local player = {}
 local camera = {}
 
+local renderDebugUi = false
+
 -- Pauses game (duh)
 local paused = false
 
@@ -126,6 +128,8 @@ function love.keypressed(key)
         -- Also not letting player reset while changing levels
         paused = false -- Unpauses
         player:kill()
+    elseif key == "f1" then
+        renderDebugUi = not renderDebugUi
     end
 end
 
@@ -199,11 +203,23 @@ function love.draw()
     love.graphics.print("Deaths: " .. player.deaths, 10, 10)
 
     -- Coordinate printer (helps debugging)
-    if love.keyboard.isDown("f1") then
+    if renderDebugUi then
+        local margin = 10
+
         love.graphics.print(
-            "X: " .. math.floor(player.x) ..
+            "Player: X: " .. math.floor(player.x) ..
             " Y: " .. math.floor(player.y),
-            10, 10 + fontHeight
+            10, margin + fontHeight
+        )
+
+        local mouseX, mouseY = love.mouse.getPosition()
+        mouseX = mouseX + camera.x
+        mouseY = mouseY + camera.y
+
+        love.graphics.print(
+            "Mouse: X: " .. math.floor(mouseX) ..
+            " Y: " .. math.floor(mouseY),
+            10, margin + fontHeight * 2
         )
     end
 end

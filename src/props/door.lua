@@ -11,6 +11,7 @@ function Door.new(x, y, orientation, data)
     local self = setmetatable({}, Door)
     self.x = x
     self.y = y
+    self.orientation = orientation
     if data.width then self.width = data.width end
     if data.height then self.height = data.height end
     self.orientation = orientation

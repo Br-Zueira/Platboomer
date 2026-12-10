@@ -11,6 +11,7 @@ function Laser.new(x, y, orientation, data)
     local self = setmetatable({}, Laser)
     self.x = x
     self.y = y
+    self.orientation = orientation
     if data.width then self.width = data.width end
     if data.height then self.height = data.height end
     self.activatorName = data.activatorName
@@ -42,7 +43,7 @@ function Laser:update(dt)
     self.isLethal = not self.activated
 
     -- Checks for player contact
-    if not self.isLethal then return end
+    if not self.isLethal or not self.body then return end
     for _, contact in ipairs(self.body:getContacts()) do
         if contact:isTouching() then
             local fa, fb = contact:getFixtures()
@@ -79,7 +80,7 @@ function Laser:draw()
 
         love.graphics.setColor(self.color)
         love.graphics.rectangle("fill",
-            -self.width/2, self.height/2,
+            -self.width/2, -self.height/2,
             self.width, self.height
         )
 
