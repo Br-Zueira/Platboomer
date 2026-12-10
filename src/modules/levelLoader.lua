@@ -26,6 +26,7 @@ levelLoader.levelSchema = {
     [2] = "lev2",
     [3] = "lev3",
     [4] = "lev4",
+    [5] = "lev5",
 }
 
 function levelLoader.init(bulletClear)
@@ -81,7 +82,7 @@ function levelLoader.loadLevel(levelid)
                 registry.player.body:setLinearVelocity(0, 0)
 
                 -- Sets player coordinates to spawnpoint
-                local x = (j - 1) * meter
+                local x = (j - 1) * meter + registry.player.width/2
                 local y = (i - 1) * meter + 2
                 registry.player.body:setPosition(x, y)
 
