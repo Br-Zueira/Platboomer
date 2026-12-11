@@ -30,12 +30,15 @@ function Laser:update(dt)
     local allBodies = World:getBodies()
 
     -- Copy its activator (found by name) state
+    self.activated = false
     for _, b in ipairs(allBodies) do
         local prop = b:getUserData()
 
         if prop.name == self.activatorName then
-            self.activated = prop.activated
-            break
+            if prop.activated then
+                self.activated = true
+                break
+            end
         end
     end
 
