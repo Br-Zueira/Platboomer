@@ -29,6 +29,7 @@ levelLoader.levelSchema = {
     [4] = "lev4",
     [5] = "lev5",
     [6] = "lev6",
+    [7] = "lev7",
 }
 
 function levelLoader.init(bulletClear)
