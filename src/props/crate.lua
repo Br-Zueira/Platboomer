@@ -19,7 +19,7 @@ function Crate.new(x, y)
 end
 
 function Crate:update()
-    self.x, self.y = self.body:getPosition()
+    if self.body then self.x, self.y = self.body:getPosition() end
 end
 
 function Crate:draw()
