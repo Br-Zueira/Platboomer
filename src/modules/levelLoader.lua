@@ -20,6 +20,8 @@ levelLoader.constructors = {
     [6] = require("props.explodeButton"),
     [7] = require("props.laser"),
     [8] = require("props.clocker"),
+    [9] = require("props.fizzler"),
+    [10] = require("props.dispenser"),
 }
 
 levelLoader.levelSchema = {
@@ -30,6 +32,7 @@ levelLoader.levelSchema = {
     [5] = "lev5",
     [6] = "lev6",
     [7] = "lev7",
+    [8] = "lev8",
 }
 
 function levelLoader.init(bulletClear)
@@ -106,6 +109,9 @@ function levelLoader.loadLevel(levelid)
             table.insert(levelLoader.props, p)
         end
     end
+
+    registry.levelHeight = levelLoader.levelHeight
+    registry.props = levelLoader.props
 end
 
 function levelLoader.nextLevel()
@@ -123,6 +129,14 @@ end
 function levelLoader.update(dt)
     for _, prop in ipairs(levelLoader.props) do
         if prop.update then prop:update(dt) end
+    end
+
+    for i = #levelLoader.props, 1, -1 do
+        local p = levelLoader.props[i]
+        if p.dead then
+            p:destroy()
+            table.remove(levelLoader.props, i)
+        end
     end
 end
 

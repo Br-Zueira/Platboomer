@@ -6,10 +6,13 @@ local Crate = {
 }
 Crate.__index = Crate
 
-function Crate.new(x, y)
+local registry = require("modules.registry")
+
+function Crate.new(x, y, _, data)
     local self = setmetatable({}, Crate)
     self.x = x
     self.y = y
+    self.name = data.name or ""
     self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
     self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
@@ -20,6 +23,8 @@ end
 
 function Crate:update()
     if self.body then self.x, self.y = self.body:getPosition() end
+
+    if self.y > registry.levelHeight + love.physics:getMeter() * 3 then self.dead = true end
 end
 
 function Crate:draw()
