@@ -4,11 +4,16 @@ local Bullet = require("modules.bullet")
 local levelLoader = require("modules.levelLoader")
 local registry = require("modules.registry")
 local fireball = require("modules.fireball")
+local ui = require("modules.ui")
 
 local player = {}
 local camera = {}
 
+local meter = 32
+
 local renderDebugUi = false
+
+local cheatsEnabled = false
 
 -- Pauses game (duh)
 local paused = false
@@ -17,7 +22,7 @@ local paused = false
 local timertonext = 1
 
 function love.load(args)
-    love.physics.setMeter(32)
+    love.physics.setMeter(meter)
     World = love.physics.newWorld(0, 9.81 * 32, true)
 
     World:setCallbacks(
@@ -55,7 +60,13 @@ function love.load(args)
         if levelId then
             levelToLoad = levelId
         end
+
+        if arg == "cheats=1" then
+            cheatsEnabled = true
+        end
     end
+
+    registry.cheatsEnabled = cheatsEnabled
 
     levelLoader.loadLevel(levelToLoad)
 end
@@ -105,7 +116,7 @@ function love.mousepressed(x, y, button)
         -- Resets cooldown
         player.timer = player.cooldown
 
-        -- Find out directcotationion (in rads) to shoot
+        -- Find out direction (in rads) to shoot
         local mouseX = camera.x + x
         local mouseY = camera.y + y
         local dx = mouseX - player.x
@@ -114,6 +125,14 @@ function love.mousepressed(x, y, button)
 
         -- FIRE IN THE HOLE!
         Bullet.new(player.x, player.y, angle)
+    elseif button == 2 then
+        -- Teleportation cheat
+        if not cheatsEnabled then return end
+        local mouseX = camera.x + x
+        local mouseY = camera.y + y
+
+        player.body:setX(mouseX)
+        player.body:setY(mouseY)
     end
 end
 
@@ -157,69 +176,24 @@ function love.draw()
         -- Draw all fireballs (duh)
         fireball.drawAll()
 
-        -- Cooldown feedback
-        local indicatorRadius = 8
-        local margin = 16
-        local startAngle = 270
-
-        -- How much filled is the arc
-        local t = player.cooldown > 0 and 1 - (player.timer / player.cooldown) or 1
-
-        local x = player.x
-        local y = player.y - player.height/2 - indicatorRadius - margin
-
-        love.graphics.setColor(0.25, 0.25, 0.25, 0.8)
-        love.graphics.circle("fill", x, y, indicatorRadius)
-
-        -- Arc that indicates how charged is the next shot
-        love.graphics.setColor(1.0, 0.0, 0.0, 1.0)
-        love.graphics.arc(
-            "fill", x, y, indicatorRadius,
-            math.rad(startAngle), math.rad(t * 360 + startAngle)
-        )
+        ui.drawShootCooldown()
     love.graphics.pop()
 
     -- Passing level feedback
     if levelLoader.gotonext then
-        love.graphics.setColor(1.0, 0.0, 0.0, 0.25)
-        love.graphics.rectangle("fill", 0, 0, VW, VH)
+        ui.drawPassingLevelFeedback()
     end
 
     -- Pause screen
     if paused then
-        -- Overlay to show its paused
-        love.graphics.setColor(0.1, 0.1, 0.1, 0.5)
-        love.graphics.rectangle("fill", 0, 0, VW, VH)
-
-        -- "Paused" text
-        local text  = "Paused"
-        local textWidth = font:getWidth(text)
-        love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
-        love.graphics.print(text, VW/2 - textWidth/2, VH/2 - fontHeight/2)
+        ui.drawPauseScreen(font, fontHeight)
     end
 
     -- Death counter
-    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
-    love.graphics.print("Deaths: " .. player.deaths, 10, 10)
+    ui.drawDeathCounter()
 
     -- Coordinate printer (helps debugging)
     if renderDebugUi then
-        local margin = 10
-
-        love.graphics.print(
-            "Player: X: " .. math.floor(player.x) ..
-            " Y: " .. math.floor(player.y),
-            10, margin + fontHeight
-        )
-
-        local mouseX, mouseY = love.mouse.getPosition()
-        mouseX = mouseX + camera.x
-        mouseY = mouseY + camera.y
-
-        love.graphics.print(
-            "Mouse: X: " .. math.floor(mouseX) ..
-            " Y: " .. math.floor(mouseY),
-            10, margin + fontHeight * 2
-        )
+        ui.drawDebugUi(fontHeight, camera, meter)
     end
 end
