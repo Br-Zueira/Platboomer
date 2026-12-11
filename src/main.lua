@@ -149,6 +149,8 @@ function love.keypressed(key)
         player:kill()
     elseif key == "f1" then
         renderDebugUi = not renderDebugUi
+    elseif key == "i" and cheatsEnabled then
+        player.immortal = not player.immortal
     end
 end
 

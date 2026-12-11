@@ -2,9 +2,11 @@ local Player = {
     x = 0, y = 0,
     width = 32, height = 64,
     color = {0.0, 1.0, 0.0, 1.0},
+    immortalColor = {0.0, 0.0, 1.0, 1.0},
     type = "Player", walkSpeed = 2048,
     maxWalkSpeed = 512, deaths = 0,
-    cooldown = 0.5, timer = 0
+    cooldown = 0.5, timer = 0,
+    immortal = false
 }
 Player.__index = Player
 
@@ -41,7 +43,12 @@ function Player:update(dt)
 end
 
 function Player:draw()
-    love.graphics.setColor(self.color)
+    if self.immortal then
+        love.graphics.setColor(self.immortalColor)
+    else
+        love.graphics.setColor(self.color)
+    end
+
     love.graphics.rectangle("fill",
         self.x - self.width/2, self.y - self.height/2,
         self.width, self.height
@@ -56,6 +63,7 @@ function Player:destroy()
 end
 
 function Player:kill()
+    if self.immortal then return end
     self.dead = false
     self.deaths = self.deaths + 1
     levelLoader.loadLevel(levelLoader.loadedLevel)
