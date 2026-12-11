@@ -43,6 +43,7 @@ function Door:update(dt)
     end
 
     -- Deactivates collision with the door without destroying its body
+    if not self.fixture then return end
     if self.activated then
         self.fixture:setSensor(true)
     else
