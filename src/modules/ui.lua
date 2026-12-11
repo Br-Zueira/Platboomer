@@ -38,14 +38,22 @@ function Ui.drawPauseScreen(font, fontHeight)
 end
 
 function Ui.drawDebugUi(fontHeight, camera, meter)
+    -- Margin between UI elements
     local margin = 10
 
+    -- Player absolute coordinates (in px and in meters)
     love.graphics.print(
         "Player: X: " .. math.floor(registry.player.x) ..
         " Y: " .. math.floor(registry.player.y),
         10, margin + fontHeight
     )
+    love.graphics.print(
+        "Player (Grid Coordinates): X: " .. math.floor(registry.player.x / meter)..
+        " Y: " .. math.floor(registry.player.y / meter),
+        10, margin + fontHeight * 2
+    )
 
+    -- Mouse absolute coordinates (in px and in meters)
     local mouseX, mouseY = love.mouse.getPosition()
     mouseX = math.floor(mouseX + camera.x)
     mouseY = math.floor(mouseY + camera.y)
@@ -53,14 +61,47 @@ function Ui.drawDebugUi(fontHeight, camera, meter)
     love.graphics.print(
         "Mouse: X: " .. mouseX ..
         " Y: " .. mouseY,
-        10, margin + fontHeight * 2
+        10, margin + fontHeight * 3
     )
-
     love.graphics.print(
         "Mouse (Grid Coordinates): X: " .. math.floor(mouseX / meter)..
         " Y: " .. math.floor(mouseY / meter),
-        10, margin + fontHeight * 3
+        10, margin + fontHeight * 4
     )
+
+    -- Draws arrow indicating player movement vector
+    local vecX, vecY = registry.player.body:getLinearVelocity()
+    local vecIntensity = math.sqrt(vecX*vecX + vecY*vecY)
+
+    -- If speed too low, dont draw the arrow
+    if vecIntensity > meter then
+        -- Triangle data
+        local triangleSize = 32
+        local half = triangleSize/2
+        local vecAngle = math.atan2(vecY, vecX)
+
+        love.graphics.push()
+            love.graphics.translate(10 + triangleSize/2 * math.sqrt(2), margin*2 + fontHeight * 5 + triangleSize/2 * math.sqrt(2))
+            love.graphics.rotate(vecAngle)
+
+            local x1 = -half
+            local y1 = -half
+
+            local x2 = triangleSize * 0.6 -- Make the triangle a little taller to indicate direction
+            local y2 = 0
+
+            local x3 = -half
+            local y3 = half
+
+            -- Indicate speed by color (from deep blue to pure red)
+            local t = math.min(1.0, vecIntensity/1000) -- Some random ass value that feels cool and useful
+            local q = 1.0 - t
+            love.graphics.setColor(t, 0.0, q, 1.0)
+
+            -- The arrow itself
+            love.graphics.polygon("fill", x1, y1, x2, y2, x3, y3)
+        love.graphics.pop()
+    end
 end
 
 function Ui.drawPassingLevelFeedback()
