@@ -30,6 +30,7 @@ function PushButton:update(dt)
     self.activated = false
 
     -- Checks for any contact
+    if not self.body then return end
     for _, contact in ipairs(self.body:getContacts()) do
         if contact:isTouching() then
             self.activated = true
