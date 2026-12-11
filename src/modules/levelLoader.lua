@@ -19,6 +19,7 @@ levelLoader.constructors = {
     [5] = require("props.door"),
     [6] = require("props.explodeButton"),
     [7] = require("props.laser"),
+    [8] = require("props.clocker"),
 }
 
 levelLoader.levelSchema = {
