@@ -55,10 +55,17 @@ function love.load(args)
     -- Lets start in a specific level with the argument "level=X", if ommited default level is 1
     local levelToLoad = 1
     for _, arg in ipairs(args) do
-        local level = string.match(arg, "level=(%d+)")
+        local level = string.match(arg, "level=(%w+)")
         local levelId = tonumber(level)
+
+        -- If level ID is a number (like level 10)
         if levelId then
             levelToLoad = levelId
+        end
+
+        -- If level ID is a string (like level EOG)
+        if not levelId and level then
+            levelToLoad = level
         end
 
         if arg == "cheats=1" then
@@ -154,10 +161,12 @@ function love.keypressed(key)
     end
 end
 
+-- Font data
+local font = love.graphics.newFont(12)
+local pausedFont = love.graphics.newFont(20)
+
 function love.draw()
-    -- Font data
-    local font = love.graphics.getFont()
-    local fontHeight = font:getHeight()
+    love.graphics.setFont(font)
 
     -- Renders the world (deslocated by camera so player is always centralized)
     love.graphics.push()
@@ -188,14 +197,14 @@ function love.draw()
 
     -- Pause screen
     if paused then
-        ui.drawPauseScreen(font, fontHeight)
+        ui.drawPauseScreen(pausedFont)
     end
 
     -- Death counter
-    ui.drawDeathCounter()
+    ui.drawDeathCounter(font)
 
     -- Coordinate printer (helps debugging)
     if renderDebugUi then
-        ui.drawDebugUi(fontHeight, camera, meter)
+        ui.drawDebugUi(font, camera, meter)
     end
 end

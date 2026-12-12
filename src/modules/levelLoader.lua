@@ -22,6 +22,7 @@ levelLoader.constructors = {
     [8] = require("props.clocker"),
     [9] = require("props.fizzler"),
     [10] = require("props.dispenser"),
+    [11] = require("props.label"),
 }
 
 levelLoader.levelSchema = {
@@ -33,6 +34,9 @@ levelLoader.levelSchema = {
     [6] = "lev6",
     [7] = "lev7",
     [8] = "lev8",
+
+    -- End Of Game, similar to EOL - "End Of File"
+    ["EOG"] = "ending",
 }
 
 function levelLoader.init(bulletClear)
@@ -115,14 +119,22 @@ function levelLoader.loadLevel(levelid)
 end
 
 function levelLoader.nextLevel()
+    -- Resets state
     levelLoader.gotonext = false
 
+    -- If on ending level, restarts the game
+    if levelLoader.loadedLevel == "EOG" then
+        registry.player.deaths = 0
+        levelLoader.loadLevel(1)
+        return
+    end
+
+    -- Goes to ending level if beaten all the other levels, else goes to next level
     local nextId = levelLoader.loadedLevel + 1
     if levelLoader.levelSchema[nextId] then
         levelLoader.loadLevel(nextId)
     else
-        print("You won!")
-        levelLoader.loadLevel(1)
+        levelLoader.loadLevel("EOG")
     end
 end
 

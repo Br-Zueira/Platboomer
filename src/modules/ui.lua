@@ -25,7 +25,11 @@ function Ui.drawShootCooldown()
     )
 end
 
-function Ui.drawPauseScreen(font, fontHeight)
+function Ui.drawPauseScreen(font)
+    -- Sets font
+    love.graphics.setFont(font)
+    local fontHeight = font:getHeight()
+
     -- Overlay to show its paused
     love.graphics.setColor(0.1, 0.1, 0.1, 0.5)
     love.graphics.rectangle("fill", 0, 0, VW, VH)
@@ -37,7 +41,11 @@ function Ui.drawPauseScreen(font, fontHeight)
     love.graphics.print(text, VW/2 - textWidth/2, VH/2 - fontHeight/2)
 end
 
-function Ui.drawDebugUi(fontHeight, camera, meter)
+function Ui.drawDebugUi(font, camera, meter)
+    -- Sets font
+    love.graphics.setFont(font)
+    local fontHeight = font:getHeight()
+
     -- Margin between UI elements
     local margin = 10
 
@@ -109,7 +117,8 @@ function Ui.drawPassingLevelFeedback()
     love.graphics.rectangle("fill", 0, 0, VW, VH)
 end
 
-function Ui.drawDeathCounter()
+function Ui.drawDeathCounter(font)
+    love.graphics.setFont(font)
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
     love.graphics.print("Deaths: " .. registry.player.deaths, 10, 10)
 end
