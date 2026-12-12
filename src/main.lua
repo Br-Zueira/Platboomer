@@ -52,8 +52,9 @@ function love.load(args)
 
     levelLoader.init(Bullet.clearAll)
 
-    -- Lets start in a specific level with the argument "level=X", if ommited default level is 1
-    local levelToLoad = 1
+    -- Lets start in a specific level with the argument "level=X". If ommited, default is levelHub
+    ---@type string | number
+    local levelToLoad = "LevelHUB"
     for _, arg in ipairs(args) do
         local level = string.match(arg, "level=(%w+)")
         local levelId = tonumber(level)
