@@ -9,6 +9,7 @@ levelLoader.props = {}
 levelLoader.loadedLevel = 0
 levelLoader.levelHeight = 0
 levelLoader.gotonext = false
+levelLoader.gotolevelid = nil
 levelLoader.bulletClear = function() end
 
 levelLoader.constructors = {
@@ -26,6 +27,10 @@ levelLoader.constructors = {
 }
 
 levelLoader.levelSchema = {
+    -- Level hub (duh)
+    ["LevelHUB"] = "levelHub",
+
+    -- Campaign levels
     [1] = "lev1",
     [2] = "lev2",
     [3] = "lev3",
@@ -38,12 +43,17 @@ levelLoader.levelSchema = {
     -- End Of Game, similar to EOL - "End Of File"
     ["EOG"] = "ending",
 }
+registry.levelSchema = levelLoader.levelSchema
 
 function levelLoader.init(bulletClear)
     levelLoader.bulletClear = bulletClear
 end
 
 function levelLoader.loadLevel(levelid)
+    -- Resets state
+    levelLoader.gotolevelid = nil
+    levelLoader.gotonext = false
+
     local levelname = levelLoader.levelSchema[levelid]
 
     local meter = love.physics.getMeter()
@@ -122,10 +132,16 @@ function levelLoader.nextLevel()
     -- Resets state
     levelLoader.gotonext = false
 
+    -- Allows going to specific level (useful for level hub)
+    if levelLoader.gotolevelid then
+        levelLoader.loadLevel(levelLoader.gotolevelid)
+        return
+    end
+
     -- If on ending level, restarts the game
     if levelLoader.loadedLevel == "EOG" then
         registry.player.deaths = 0
-        levelLoader.loadLevel(1)
+        levelLoader.loadLevel("LevelHUB")
         return
     end
 

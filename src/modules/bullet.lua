@@ -76,6 +76,7 @@ function Bullet:explode()
                 -- Goal
                 if other.type == "Explodeme" then
                     levelLoader.gotonext = true
+                    levelLoader.gotolevelid = other.levelId -- Allows going to specific level (useful for level hub)
                     return true
                 -- Button activated by near explosion
                 elseif other.type == "ExplodeButton" then
