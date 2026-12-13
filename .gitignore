@@ -41,4 +41,4 @@ luac.out
 
 # Love2D builds
 /out
-/buildrecs
+/bundle-dependencies
