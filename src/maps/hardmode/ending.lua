@@ -60,13 +60,13 @@ level.props = {
 
     -- Explode me that restarts the game
     { id = 11, x = 32*94 + 16, y = -32*12, orientation = 0, data = { text = "Restart Game", fontSize = 20 } },
-    { id = 2, x = 32*94 + 16, y = -32*10 - 16, orientation = 0, data = {} },
+    { id = 2, x = 32*94 + 16, y = -32*10 - 16, orientation = 0, data = { hardmode = true } },
 
     -- Congrats text
     { id = 11, x = 32*94, y = -32*5, orientation = 0, data = {
-        text = "Congrats, you just beat Platboomer! Your prize is this little level where you can freely play around\n" ..
+        text = "Congrats, you just beat Platboomer in hard mode! Now you're the boom master!\n" ..
             "(There's more to the left and to the right)\n" ..
-            "I Challenge you to beat the game in less time, using less bullets and dying less\n" ..
+            "I still challenge you to beat the game in less time, using less bullets and dying less though\n" ..
             "Authoral game by Br-Zueira, based on Love2D and proudly open source under the AGPLv3 license on Github\n" ..
             "Check out github.com/Br-Zueira/Platboomer if you haven't done so",
         fontSize = 20 }

@@ -1,4 +1,5 @@
 local registry = require("modules.registry")
+local levelLoader = require("modules.levelLoader")
 
 local Ui = {}
 
@@ -44,6 +45,7 @@ end
 function Ui.drawDebugUi(font, camera, meter)
     -- Sets font
     love.graphics.setFont(font)
+    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
     local fontHeight = font:getHeight()
 
     -- Margin between UI elements
@@ -81,13 +83,13 @@ function Ui.drawDebugUi(font, camera, meter)
     local vecX, vecY = registry.player.body:getLinearVelocity()
     local vecIntensity = math.sqrt(vecX*vecX + vecY*vecY)
 
+    -- Triangle data
+    local triangleSize = 32
+    local half = triangleSize/2
+    local vecAngle = math.atan2(vecY, vecX)
+
     -- If speed too low, dont draw the arrow
     if vecIntensity > meter then
-        -- Triangle data
-        local triangleSize = 32
-        local half = triangleSize/2
-        local vecAngle = math.atan2(vecY, vecX)
-
         love.graphics.push()
             love.graphics.translate(10 + triangleSize/2 * math.sqrt(2), margin*2 + fontHeight * 5 + triangleSize/2 * math.sqrt(2))
             love.graphics.rotate(vecAngle)
@@ -110,6 +112,12 @@ function Ui.drawDebugUi(font, camera, meter)
             love.graphics.polygon("fill", x1, y1, x2, y2, x3, y3)
         love.graphics.pop()
     end
+
+    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
+    love.graphics.print(
+        "Hardmode: " .. (levelLoader.isCurrentLevelHardmode and "True" or "False"),
+        10, margin + fontHeight * 6 + triangleSize
+    )
 end
 
 function Ui.drawPassingLevelFeedback()

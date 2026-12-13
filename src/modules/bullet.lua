@@ -77,6 +77,7 @@ function Bullet:explode()
                 if other.type == "Explodeme" then
                     levelLoader.gotonext = true
                     levelLoader.gotolevelid = other.levelId -- Allows going to specific level (useful for level hub)
+                    levelLoader.hardmode = other.hardmode -- Allows going to hardmode levels
                     return true
                 -- Button activated by near explosion
                 elseif other.type == "ExplodeButton" then

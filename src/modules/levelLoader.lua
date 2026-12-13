@@ -9,6 +9,7 @@ levelLoader.props = {}
 levelLoader.loadedLevel = 0
 levelLoader.levelHeight = 0
 levelLoader.gotonext = false
+levelLoader.hardmode = false
 levelLoader.gotolevelid = nil
 levelLoader.bulletClear = function() end
 
@@ -57,8 +58,15 @@ function levelLoader.loadLevel(levelid)
     local levelname = levelLoader.levelSchema[levelid]
 
     local meter = love.physics.getMeter()
-    local level = require("maps." .. levelname)
 
+    levelLoader.isCurrentLevelHardmode = levelLoader.hardmode
+    local level = {}
+    if levelLoader.hardmode then
+        level = require("maps.hardmode." .. levelname)
+    else
+        level = require("maps.normalmode." .. levelname)
+    end
+    levelLoader.hardmode = false
     levelLoader.loadedLevel = levelid
 
     -- Unload existing level
@@ -135,6 +143,7 @@ function levelLoader.nextLevel()
     -- Allows going to specific level (useful for level hub)
     if levelLoader.gotolevelid then
         levelLoader.loadLevel(levelLoader.gotolevelid)
+        levelLoader.hardmode = false
         return
     end
 
@@ -142,6 +151,7 @@ function levelLoader.nextLevel()
     if levelLoader.loadedLevel == "EOG" then
         registry.player.deaths = 0
         levelLoader.loadLevel("LevelHUB")
+        levelLoader.hardmode = false
         return
     end
 
@@ -152,6 +162,7 @@ function levelLoader.nextLevel()
     else
         levelLoader.loadLevel("EOG")
     end
+    levelLoader.hardmode = false -- Uses normal mode as default/fallback to avoid possible state errors
 end
 
 function levelLoader.update(dt)

@@ -52,23 +52,8 @@ function love.load(args)
 
     levelLoader.init(Bullet.clearAll)
 
-    -- Lets start in a specific level with the argument "level=X". If ommited, default is levelHub
-    ---@type string | number
-    local levelToLoad = "LevelHUB"
+    -- Parses arguments (like cheat mode)
     for _, arg in ipairs(args) do
-        local level = string.match(arg, "level=(%w+)")
-        local levelId = tonumber(level)
-
-        -- If level ID is a number (like level 10)
-        if levelId then
-            levelToLoad = levelId
-        end
-
-        -- If level ID is a string (like level EOG)
-        if not levelId and level then
-            levelToLoad = level
-        end
-
         if arg == "cheats=1" then
             cheatsEnabled = true
         end
@@ -76,7 +61,7 @@ function love.load(args)
 
     registry.cheatsEnabled = cheatsEnabled
 
-    levelLoader.loadLevel(levelToLoad)
+    levelLoader.loadLevel("LevelHUB")
 end
 
 function love.update(dt)

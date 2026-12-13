@@ -8,7 +8,10 @@ level.layout = {
 }
 
 level.props = {
-    { id = 11, x = 32*10, y = -32*4, orientation = 0, data = { text = "Welcome to Platboomer!\nExplode one of the explodeme to select a level", fontSize = 20 } }
+    { id = 11, x = -32*3 + 16, y = -32*4, orientation = 0, data = { text = "Go to hard mode", fontSize = 20 } },
+    { id = 2, x = -32*3 + 16, y = -32*2 -16, orientation = 0, data = { levelId = "LevelHUB", hideLevel = true, hardmode = true } },
+
+    { id = 11, x = 32*10, y = -32*4, orientation = 0, data = { text = "Welcome to Platboomer!\nExplode one of the explodeme to select a level", fontSize = 20 } },
 }
 
 local i = 1

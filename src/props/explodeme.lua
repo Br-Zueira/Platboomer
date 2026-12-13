@@ -11,6 +11,8 @@ function Explodeme.new(x, y, _, data)
     self.x = x
     self.y = y
     self.levelId = data.levelId
+    self.hideLevel = data.hideLevel
+    self.hardmode = data.hardmode
     self.body = love.physics.newBody(World, self.x, self.y, "static")
     self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
@@ -35,7 +37,7 @@ function Explodeme:draw()
     )
 
     -- Renders the explodeme associated level, if any
-    if self.levelId then
+    if self.levelId and not self.hideLevel then
         love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
         love.graphics.setFont(self.font)
         love.graphics.print(self.text, self.x - self.textWidth/2, self.y - self.textHeight/2 - self.height - 10)
