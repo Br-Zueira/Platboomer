@@ -211,8 +211,10 @@ function love.draw()
 
     love.graphics.setCanvas()
 
-    love.graphics.draw(crtCanvas)
     love.graphics.setShader(crtShader)
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.draw(crtCanvas)
+    love.graphics.setShader()
 end
 
 function love.resize(w, h)

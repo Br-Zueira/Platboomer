@@ -1,4 +1,28 @@
+const float curvature = 0.1;
+
 vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
-    vec4 texcolor = Texel(tex, texture_coords);
+    // Changes from [0, 1] to [-1, 1]   
+    vec2 centered = texture_coords * 2.0 - 1;
+    
+    // Curves the screen
+    vec2 uv = vec2(
+        centered.x * (1.0 + (centered.y * centered.y * curvature)), 
+        centered.y * (1.0 + (centered.x * centered.x * curvature))
+    );
+
+    // Changes the curvature
+    const float k = 0.5;
+    uv /= (1.0 + curvature * k);
+
+    // Makes the borders black
+    if (abs(uv.x) > 1.0 || abs(uv.y) > 1.0) {
+        return vec4(0.0, 0.0, 0.0, 1.0);
+    }
+
+    // Changes from [-1, 1] back to [0, 1]
+    vec2 rescaled = (uv + 1.0) * 0.5;
+
+    // Applies the actual colors
+    vec4 texcolor = Texel(tex, rescaled);
     return texcolor * color;
 }
