@@ -21,6 +21,9 @@ local paused = false
 -- Manages the "freezing" after passing level
 local timertonext = 1
 
+local crtCanvas = {}
+local crtShader = {}
+
 function love.load(args)
     love.physics.setMeter(meter)
     World = love.physics.newWorld(0, 9.81 * 32, true)
@@ -62,6 +65,11 @@ function love.load(args)
     registry.cheatsEnabled = cheatsEnabled
 
     levelLoader.loadLevel("LevelHUB")
+
+    crtCanvas = love.graphics.newCanvas(VW, VH)
+    crtCanvas:setFilter("nearest", "nearest")
+
+    crtShader = love.graphics.newShader( "assets/crtShader.ps", "assets/crtShader.vs" )
 end
 
 function love.update(dt)
@@ -156,6 +164,9 @@ local font = love.graphics.newFont(12)
 local pausedFont = love.graphics.newFont(20)
 
 function love.draw()
+    love.graphics.setCanvas(crtCanvas)
+    love.graphics.clear(0, 0, 0, 1)
+
     love.graphics.setFont(font)
 
     -- Renders the world (deslocated by camera so player is always centralized)
@@ -197,4 +208,14 @@ function love.draw()
     if renderDebugUi then
         ui.drawDebugUi(font, camera, meter)
     end
+
+    love.graphics.setCanvas()
+
+    love.graphics.draw(crtCanvas)
+    love.graphics.setShader(crtShader)
+end
+
+function love.resize(w, h)
+    crtCanvas = love.graphics.newCanvas(w, h)
+    crtCanvas:setFilter("nearest", "nearest")
 end
