@@ -144,6 +144,10 @@ function love.keypressed(key)
         renderDebugUi = not renderDebugUi
     elseif key == "i" and cheatsEnabled then
         player.immortal = not player.immortal
+    elseif key == "h" and paused then
+        paused = false
+        levelLoader.hardmode = levelLoader.isCurrentLevelHardmode
+        levelLoader.loadLevel("LevelHUB")
     end
 end
 

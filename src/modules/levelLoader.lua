@@ -56,6 +56,7 @@ function levelLoader.loadLevel(levelid)
     levelLoader.gotonext = false
 
     local levelname = levelLoader.levelSchema[levelid]
+    if levelid == "LevelHUB" then registry.player.deaths = 0 end
 
     local meter = love.physics.getMeter()
 
@@ -149,7 +150,6 @@ function levelLoader.nextLevel()
 
     -- If on ending level, restarts the game
     if levelLoader.loadedLevel == "EOG" then
-        registry.player.deaths = 0
         levelLoader.loadLevel("LevelHUB")
         levelLoader.hardmode = false
         return

@@ -36,10 +36,10 @@ function Ui.drawPauseScreen(font)
     love.graphics.rectangle("fill", 0, 0, VW, VH)
 
     -- "Paused" text
-    local text  = "Paused"
+    local text  = "[PAUSED]\n[PRESS H TO GO TO LEVEL HUB]"
     local textWidth = font:getWidth(text)
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
-    love.graphics.print(text, VW/2 - textWidth/2, VH/2 - fontHeight/2)
+    love.graphics.printf(text, VW/2 - textWidth/2, VH/2 - fontHeight, textWidth, "center")
 end
 
 function Ui.drawDebugUi(font, camera, meter)
@@ -116,7 +116,7 @@ function Ui.drawDebugUi(font, camera, meter)
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
     love.graphics.print(
         "Hardmode: " .. (levelLoader.isCurrentLevelHardmode and "True" or "False"),
-        10, margin + fontHeight * 6 + triangleSize
+        10, margin*2 + fontHeight * 6 + triangleSize
     )
 end
 
