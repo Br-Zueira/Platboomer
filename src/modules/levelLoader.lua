@@ -56,7 +56,7 @@ function levelLoader.loadLevel(levelid)
     levelLoader.gotonext = false
 
     local levelname = levelLoader.levelSchema[levelid]
-    if levelid == "LevelHUB" then registry.player.deaths = 0 end
+    if levelid == "LevelHUB" then registry.player.deaths = 0 end -- Resets deaths when back to level hub
 
     local meter = love.physics.getMeter()
 
