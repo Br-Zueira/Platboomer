@@ -81,8 +81,9 @@ function love.update(dt)
 
     if paused then return end
 
-    local minTick = 1/60
-    local maxSteps = 5
+    -- Does subtick to make bullets more predictable even on low fps
+    local minTick = 1/120
+    local maxSteps = 10
     local steps =  math.max(1, math.floor(dt / minTick))
     steps = math.min(steps, maxSteps)
     local subtick = dt / steps
