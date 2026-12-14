@@ -33,13 +33,14 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     vec4 rightCol = Texel(tex, vec2(rescaled.x + offset, rescaled.y));
     vec4 bleedColor = vec4(leftCol*sideWeight + middleCol*middleWeight + rightCol*sideWeight);
 
-    const float scanSpeed = 0.5;
+    const float scanSpeed = 1.0;
     const float scanlineDensity = 120.0;
-    const float scanlineStrength = 0.25;
+    const float scanlineStrength = 0.2;
 
     float wave = abs(sin(rescaled.y*scanlineDensity + accumulatedTime*scanSpeed));
     float scanlineFactor = 1.0 - scanlineStrength * (1.0 - wave);
     vec4 scanlineColor = bleedColor * scanlineFactor; 
 
-    return scanlineColor * color;
+    vec4 raisedBrightness = scanlineColor + 0.03;
+    return raisedBrightness * color;
 }
