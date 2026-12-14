@@ -29,6 +29,14 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Changes from [-1, 1] back to [0, 1]
     vec2 rescaled = (uv + 1.0) * 0.5;
 
+    // Applies jitter
+    const float jitterStrength = 0.45;
+    const float jitterFrequency = 65.0;
+    const float jitterSpeed = 3.5;
+
+    float shift = sin(rescaled.y * jitterFrequency + accumulatedTime * jitterSpeed) * jitterStrength;
+    rescaled.x += shift / love_ScreenSize.x;
+
     // Applies phosphor bleeding
     float offset = (1.0 / love_ScreenSize.x);
     float sideWeight = 0.2;
@@ -52,7 +60,7 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Applies noise
     const float noiseStrength = 0.05;
     
-    vec3 rgbNoise = (hash33(vec3(screen_coords, accumulatedTime)) - 0.5) * 2.0;
+    vec3 rgbNoise = (hash33(vec3(screen_coords, mod(accumulatedTime, 100.0))) - 0.5) * 2.0;
     vec3 coloredGrain = rgbNoise * noiseStrength;
     vec3 withNoise = clamp(scanlineColor.rgb + coloredGrain, 0.0, 1.0);
 
