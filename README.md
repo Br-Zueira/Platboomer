@@ -13,7 +13,7 @@ Instead of a jump button, you've got the ability to shoot rocket bullets to prop
 * **Esc/P** - Toggle pause
 * **F1** - Toggles debug menu
 * **H** - (While paused) - Goes back to level hub
-* **F10** - Toggle the CRT curvature
+* **F10** - Changes CRT shader mode
 
 **That's it.** Simple controls, hard to master
 

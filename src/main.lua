@@ -23,7 +23,7 @@ local timertonext = 1
 
 local crtCanvas = {}
 local crtShader = {}
-local curvatureEnabled = true
+local crtShaderMode = 3
 local accumulatedTime = 0
 
 function love.load(args)
@@ -81,32 +81,40 @@ function love.update(dt)
 
     if paused then return end
 
-    if not levelLoader.gotonext then
-        World:update(dt)
-        player:update(dt)
+    local minTick = 1/60
+    local maxSteps = 5
+    local steps =  math.max(1, math.floor(dt / minTick))
+    steps = math.min(steps, maxSteps)
+    local subtick = dt / steps
 
-        for i = #Bullet.bulletList, 1, -1 do
-            local b = Bullet.bulletList[i]
-            b:update(dt)
-            if b.dead then b:destroy() end
+    for _ = 1, steps do
+        if not levelLoader.gotonext then
+            World:update(subtick)
+            player:update(subtick)
+
+            for i = #Bullet.bulletList, 1, -1 do
+                local b = Bullet.bulletList[i]
+                b:update(subtick)
+                if b.dead then b:destroy() end
+            end
+
+            if player.dead then player:kill() end
+
+            levelLoader.update(subtick)
+
+            camera:update(player)
         end
 
-        if player.dead then player:kill() end
+        fireball.updateAll(subtick)
 
-        levelLoader.update(dt)
-
-        camera:update(player)
-    end
-
-    fireball.updateAll(dt)
-
-    -- Passes to next level after a few time
-    if levelLoader.gotonext then
-        timertonext = math.max(0, timertonext - dt)
-        if timertonext == 0 then
-            levelLoader.gotonext = false
-            levelLoader.nextLevel()
-            timertonext = 1
+        -- Passes to next level after a few time
+        if levelLoader.gotonext then
+            timertonext = math.max(0, timertonext - subtick)
+            if timertonext == 0 then
+                levelLoader.gotonext = false
+                levelLoader.nextLevel()
+                timertonext = 1
+            end
         end
     end
 end
@@ -160,8 +168,8 @@ function love.keypressed(key)
         levelLoader.hardmode = levelLoader.isCurrentLevelHardmode
         levelLoader.loadLevel("LevelHUB")
     elseif key == "f10" then
-        -- If someone dislikes the shader or think it makes the game harder, they can disable it
-        curvatureEnabled = not curvatureEnabled
+        -- If someone dislikes the shader or think it makes the game harder, they can disable the curvature or the whole shader
+        crtShaderMode = (crtShaderMode + 1) % 3 + 1 -- Range [1, 3]
     end
 end
 
@@ -209,11 +217,18 @@ function love.draw()
 
     love.graphics.setCanvas()
 
-    crtShader:send("curvature", curvatureEnabled and 0.1 or 0)
-    crtShader:send("accumulatedTime", accumulatedTime)
-    love.graphics.setShader(crtShader)
-        love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.draw(crtCanvas)
+    -- Sets shader mode if enabled
+    if crtShaderMode == 3 or crtShaderMode == 2 then
+        crtShader:send("curvature", crtShaderMode == 3 and 0.1 or 0)
+        crtShader:send("accumulatedTime", accumulatedTime)
+        love.graphics.setShader(crtShader)
+    end
+
+    -- Draws the canvas
+    love.graphics.setColor(1, 1, 1, 1)
+    love.graphics.draw(crtCanvas)
+
+    -- Sets to no shaders (default)
     love.graphics.setShader()
 
     -- Death counter
