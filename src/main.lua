@@ -23,6 +23,7 @@ local timertonext = 1
 
 local crtCanvas = {}
 local crtShader = {}
+local shaderEnabled = true
 
 function love.load(args)
     love.physics.setMeter(meter)
@@ -156,6 +157,9 @@ function love.keypressed(key)
         paused = false
         levelLoader.hardmode = levelLoader.isCurrentLevelHardmode
         levelLoader.loadLevel("LevelHUB")
+    elseif key == "f10" then
+        -- If someone dislikes the shader or think it makes the game harder, they can disable it
+        shaderEnabled = not shaderEnabled
     end
 end
 
@@ -211,7 +215,7 @@ function love.draw()
 
     love.graphics.setCanvas()
 
-    love.graphics.setShader(crtShader)
+    if shaderEnabled then love.graphics.setShader(crtShader) end
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.draw(crtCanvas)
     love.graphics.setShader()

@@ -12,6 +12,8 @@ Instead of a jump button, you've got the ability to shoot rocket bullets to prop
 * **R/U** - **R**eset level (or sepukk**U**)
 * **Esc/P** - Toggles pause
 * **F1** - Toggles debug menu
+* **H** - (While paused) - Goes back to level hub
+* **F10** - Toggle the CRT effect
 
 **That's it.** Simple controls, hard to master
 
