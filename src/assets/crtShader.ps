@@ -1,6 +1,12 @@
 extern float curvature;
 extern float accumulatedTime;
 
+vec3 hash33(vec3 p3) {
+    p3 = fract(p3 * vec3(0.1032, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yxz + 33.33);
+    return fract((p3.xxy + p3.yxx) * p3.zyx);
+}
+
 vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Changes from [0, 1] to [-1, 1]   
     vec2 centered = texture_coords * 2.0 - 1;
@@ -43,12 +49,19 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     float scanlineFactor = 1.0 - scanlineStrength * (1.0 - wave);
     vec4 scanlineColor = bleedColor * scanlineFactor; 
 
+    // Applies noise
+    const float noiseStrength = 0.05;
+    
+    vec3 rgbNoise = (hash33(vec3(screen_coords, accumulatedTime)) - 0.5) * 2.0;
+    vec3 coloredGrain = rgbNoise * noiseStrength;
+    vec3 withNoise = clamp(scanlineColor.rgb + coloredGrain, 0.0, 1.0);
+
     // Applies vignette
     const float vignetteStrength = 0.5;
 
     float dist = length(uv);
     float vignetteFactor = clamp(1.0 - dist*dist * vignetteStrength, 0.0, 1.0);
-    vec3 vignette = scanlineColor.rgb * vignetteFactor;
+    vec3 vignette = withNoise * vignetteFactor;
 
     // Raise brightness because CRT doesn't have pitch black
     vec3 raisedBrightness = vignette + 0.03;
