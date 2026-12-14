@@ -57,12 +57,16 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     float scanlineFactor = 1.0 - scanlineStrength * (1.0 - wave);
     vec4 scanlineColor = bleedColor * scanlineFactor; 
 
+    // Adds phosphor tint
+    const vec3 phosphorTint = vec3(1.03, 1.00, 0.94);
+    vec3 tintedColor = scanlineColor.rgb * phosphorTint;
+
     // Applies noise
     const float noiseStrength = 0.05;
     
     vec3 rgbNoise = (hash33(vec3(screen_coords, mod(accumulatedTime, 100.0))) - 0.5) * 2.0;
     vec3 coloredGrain = rgbNoise * noiseStrength;
-    vec3 withNoise = clamp(scanlineColor.rgb + coloredGrain, 0.0, 1.0);
+    vec3 withNoise = clamp(tintedColor + coloredGrain, 0.0, 1.0);
 
     // Applies vignette
     const float vignetteStrength = 0.5;
@@ -71,7 +75,15 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     float vignetteFactor = clamp(1.0 - dist*dist * vignetteStrength, 0.0, 1.0);
     vec3 vignette = withNoise * vignetteFactor;
 
+    // Applies reflection
+    const float reflectionStrength = 0.02;
+    const vec2 sheenCenter = vec2(-0.45, -0.45);
+
+    float sheenDist = length(uv - sheenCenter);
+    float sheen = smoothstep(0.65, 0.05, sheenDist) * reflectionStrength;
+    vec3 sheenApplied = vignette + sheen;
+
     // Raise brightness because CRT doesn't have pitch black
-    vec3 raisedBrightness = vignette + 0.03;
+    vec3 raisedBrightness = sheenApplied + 0.03;
     return vec4(raisedBrightness * color.rgb, scanlineColor.a * color.a);
 }
