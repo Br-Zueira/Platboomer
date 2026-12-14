@@ -207,14 +207,6 @@ function love.draw()
         ui.drawPauseScreen(pausedFont)
     end
 
-    -- Death counter
-    ui.drawDeathCounter(font)
-
-    -- Coordinate printer (helps debugging)
-    if renderDebugUi then
-        ui.drawDebugUi(font, camera, meter)
-    end
-
     love.graphics.setCanvas()
 
     crtShader:send("curvature", curvatureEnabled and 0.1 or 0)
@@ -223,6 +215,14 @@ function love.draw()
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.draw(crtCanvas)
     love.graphics.setShader()
+
+    -- Death counter
+    ui.drawDeathCounter(font)
+
+    -- Coordinate printer (helps debugging)
+    if renderDebugUi then
+        ui.drawDebugUi(font, camera, meter)
+    end
 end
 
 function love.resize(w, h)
