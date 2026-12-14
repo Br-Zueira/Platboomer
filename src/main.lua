@@ -24,6 +24,7 @@ local timertonext = 1
 local crtCanvas = {}
 local crtShader = {}
 local curvatureEnabled = true
+local accumulatedTime = 0
 
 function love.load(args)
     love.physics.setMeter(meter)
@@ -76,6 +77,7 @@ end
 function love.update(dt)
     -- Window dimensions
     VW, VH = love.graphics.getDimensions()
+    accumulatedTime = accumulatedTime + dt
 
     if paused then return end
 
@@ -216,6 +218,7 @@ function love.draw()
     love.graphics.setCanvas()
 
     crtShader:send("curvature", curvatureEnabled and 0.1 or 0)
+    crtShader:send("accumulatedTime", accumulatedTime)
     love.graphics.setShader(crtShader)
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.draw(crtCanvas)

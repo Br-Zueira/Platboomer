@@ -1,4 +1,5 @@
 extern float curvature;
+extern float accumulatedTime;
 
 vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Changes from [0, 1] to [-1, 1]   
@@ -32,5 +33,13 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     vec4 rightCol = Texel(tex, vec2(rescaled.x + offset, rescaled.y));
     vec4 bleedColor = vec4(leftCol*sideWeight + middleCol*middleWeight + rightCol*sideWeight);
 
-    return bleedColor;
+    const float scanSpeed = 0.5;
+    const float scanlineDensity = 120.0;
+    const float scanlineStrength = 0.25;
+
+    float wave = abs(sin(rescaled.y*scanlineDensity + accumulatedTime*scanSpeed));
+    float scanlineFactor = 1.0 - scanlineStrength * (1.0 - wave);
+    vec4 scanlineColor = bleedColor * scanlineFactor; 
+
+    return scanlineColor * color;
 }
