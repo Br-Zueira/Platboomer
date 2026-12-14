@@ -59,9 +59,8 @@ function levelLoader.loadLevel(levelid)
 
     local meter = love.physics.getMeter()
 
-    levelLoader.isCurrentLevelHardmode = levelLoader.hardmode
     local level = {}
-    if levelLoader.hardmode then
+    if levelLoader.isCurrentLevelHardmode then
         level = require("maps.hardmode." .. levelname)
     else
         level = require("maps.normalmode." .. levelname)
@@ -139,6 +138,7 @@ end
 function levelLoader.nextLevel()
     -- Resets state
     levelLoader.gotonext = false
+    levelLoader.isCurrentLevelHardmode = levelLoader.hardmode
 
     -- Allows going to specific level (useful for level hub)
     if levelLoader.gotolevelid then
