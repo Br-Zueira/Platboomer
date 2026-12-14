@@ -23,7 +23,7 @@ local timertonext = 1
 
 local crtCanvas = {}
 local crtShader = {}
-local shaderEnabled = true
+local curvatureEnabled = true
 
 function love.load(args)
     love.physics.setMeter(meter)
@@ -159,7 +159,7 @@ function love.keypressed(key)
         levelLoader.loadLevel("LevelHUB")
     elseif key == "f10" then
         -- If someone dislikes the shader or think it makes the game harder, they can disable it
-        shaderEnabled = not shaderEnabled
+        curvatureEnabled = not curvatureEnabled
     end
 end
 
@@ -215,7 +215,8 @@ function love.draw()
 
     love.graphics.setCanvas()
 
-    if shaderEnabled then love.graphics.setShader(crtShader) end
+    crtShader:send("curvature", curvatureEnabled and 0.1 or 0)
+    love.graphics.setShader(crtShader)
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.draw(crtCanvas)
     love.graphics.setShader()

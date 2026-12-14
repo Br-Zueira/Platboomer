@@ -10,10 +10,10 @@ Instead of a jump button, you've got the ability to shoot rocket bullets to prop
 * **AD** - Move
 * **Left mouse click** - Shoot
 * **R/U** - **R**eset level (or sepukk**U**)
-* **Esc/P** - Toggles pause
+* **Esc/P** - Toggle pause
 * **F1** - Toggles debug menu
 * **H** - (While paused) - Goes back to level hub
-* **F10** - Toggle the CRT effect
+* **F10** - Toggle the CRT curvature
 
 **That's it.** Simple controls, hard to master
 

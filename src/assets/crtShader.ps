@@ -1,4 +1,4 @@
-const float curvature = 0.1;
+extern float curvature;
 
 vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Changes from [0, 1] to [-1, 1]   
@@ -22,7 +22,15 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Changes from [-1, 1] back to [0, 1]
     vec2 rescaled = (uv + 1.0) * 0.5;
 
-    // Applies the actual colors
-    vec4 texcolor = Texel(tex, rescaled);
-    return texcolor * color;
+    // Applies the actual colors (with phosphor bleeding)
+    float offset = (1.0 / love_ScreenSize.x);
+    float sideWeight = 0.2;
+    float middleWeight = 1.0 - sideWeight*2;
+
+    vec4 leftCol = Texel(tex, vec2(rescaled.x - offset, rescaled.y));
+    vec4 middleCol = Texel(tex, rescaled);
+    vec4 rightCol = Texel(tex, vec2(rescaled.x + offset, rescaled.y));
+    vec4 bleedColor = vec4(leftCol*sideWeight + middleCol*middleWeight + rightCol*sideWeight);
+
+    return bleedColor;
 }
