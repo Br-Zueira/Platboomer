@@ -29,6 +29,12 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // Changes from [-1, 1] back to [0, 1]
     vec2 rescaled = (uv + 1.0) * 0.5;
 
+    // Applies v-hold vertical drift
+    const float vHoldAmplitude = 0.0015;
+    const float vHoldSpeed = 1.2;
+    float vHoldOffset = sin(accumulatedTime * vHoldSpeed) * vHoldAmplitude;
+    rescaled.y = fract(rescaled.y + vHoldOffset);
+
     // Applies jitter
     const float jitterStrength = 0.45;
     const float jitterFrequency = 65.0;
