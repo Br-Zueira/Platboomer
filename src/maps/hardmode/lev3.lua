@@ -68,35 +68,16 @@ level.props = {
     { id = 3, x = 32*2 + 8, y = 32*23 + 16, orientation = 90, data = {} },
     { id = 3, x = 32*2 + 8, y = 32*24 + 16, orientation = 90, data = {} },
 
-    { id = 3, x = 32*6 + 8, y = 32*25 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*26 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*27 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*28 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*29 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*30 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*31 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*32 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*33 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*34 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*35 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*36 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*37 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*38 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*39 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*40 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*41 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*42 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*43 + 16, orientation = 90, data = {} },
-    { id = 3, x = 32*6 + 8, y = 32*44 + 16, orientation = 90, data = {} },
-
     { id = 3, x = 32*5 + 16, y = 32*25 - 8, orientation = 0, data = {} },
 
-    { id = 1, x = 32*15 + 16, y = 0, orientation = 0, data = {} },
+    { id = 1, x = 32*1 + 16, y = 0, orientation = 0, data = {} },
 
-    { id = 4, x = 32*20 + 16, y = 32*5 - 8, orientation = 0, data = { name = "pushBtn" } },
-    { id = 5, x = 32*25 + 16, y = 32*3, orientation = 0, data = { activatorName = "pushBtn", height = 32*4 } },
+    { id = 6, x = 32*20 + 16, y = 32*5 - 8, orientation = 0, data = { name = "explodeBtn", cooldown = 11 } },
+    { id = 5, x = 32*5 + 16, y = 32*17, orientation = 0, data = { activatorName = "explodeBtn", height = 32*16 } },
 
     { id = 2, x = 32*3 + 16, y = 32*41 + 16, orientation = 0, data = { hardmode = true } },
+
+    { id = 7, x = 32*22 + 16, y = 32*26 + 16, orientation = 0, data = { spinningSpeed = 36, height = 32*35 }},
 }
 
 return level
