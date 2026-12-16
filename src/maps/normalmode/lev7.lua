@@ -138,7 +138,6 @@ level.layout = {
 level.props = {
     { id = 7, x = 32 -4, y = -32*3000, orientation = 0, data = { height = 32*7000 } },
 
-    { id = 3, x = 32*0 + 16, y = 32 + 8, orientation = 180, data = {} },
     { id = 3, x = 32*1 + 16, y = 32 + 8, orientation = 180, data = {} },
     { id = 3, x = 32*2 + 16, y = 32 + 8, orientation = 180, data = {} },
     { id = 3, x = 32*3 + 16, y = 32 + 8, orientation = 180, data = {} },
