@@ -30,7 +30,7 @@ end
 
 function Laser:update(dt)
     -- Updates orientation
-    self.orientation = math.deg(self.body:getAngle())
+    if self.body then self.orientation = math.deg(self.body:getAngle()) end
 
     -- All existent bodies in the world (duh)
     local allBodies = World:getBodies()
