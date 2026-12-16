@@ -53,6 +53,8 @@ level.layout = {
 }
 
 level.props = {
+    { id = 7, x = -32*5, y = 0, orientation = 0, data = { height = 32*10000, followXSpeed = 50, behindFactor = 0.6 } },
+
     { id = 3, x = 32*84 + 16, y = 120, orientation = 0, data = {} },
     { id = 3, x = 32*85 + 16, y = 120, orientation = 0, data = {} },
     { id = 3, x = 32*86 + 16, y = 120, orientation = 0, data = {} },

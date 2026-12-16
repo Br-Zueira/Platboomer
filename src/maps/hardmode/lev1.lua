@@ -56,6 +56,7 @@ local explodemeRecoil = 5
 local explodeMeHeight = 3
 level.props = {
     { id = 2, x = meter*(platform + gap + secondPlatform + climbWidth - explodemeRecoil) + 16, y = -meter*(explodeMeHeight), orientation = 0, data = { hardmode = true } },
+    { id = 7, x = -32*5, y = 0, orientation = 0, data = { height = 32*10000, followXSpeed = 50, behindFactor = 0.6 } },
 }
 
 local pileWidth = 3

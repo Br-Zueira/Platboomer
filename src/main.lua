@@ -79,7 +79,7 @@ function love.update(dt)
     VW, VH = love.graphics.getDimensions()
     accumulatedTime = accumulatedTime + dt
 
-    if paused then return end
+    if paused then camera:update(player) return end
 
     -- Does subtick to make bullets more predictable even on low fps
     local minTick = 1/120
@@ -102,8 +102,6 @@ function love.update(dt)
             if player.dead then player:kill() end
 
             levelLoader.update(subtick)
-
-            camera:update(player)
         end
 
         fireball.updateAll(subtick)
@@ -118,6 +116,8 @@ function love.update(dt)
             end
         end
     end
+
+    camera:update(player)
 end
 
 function love.mousepressed(x, y, button)

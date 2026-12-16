@@ -44,16 +44,16 @@ function Laser:update(dt)
 
         local followXSpeed, followYSpeed = 0, 0
 
-        -- Chooses whats faster (min chasing speed or player speed) and goes to player direction
+        -- Chooses whats faster (min chasing speed or player speed, when the same is going on the same direction as the laser) and goes to player direction
         if self.followXSpeed then
             local diff = (registry.player.x - self.x)
             local direction = diff ~= 0 and (diff / math.abs(diff)) or 0
-            followXSpeed = math.max(math.abs(self.followXSpeed), math.abs(playerVelX * self.behindFactor)) * direction
+            followXSpeed = math.max(math.abs(self.followXSpeed), playerVelX * self.behindFactor * direction) * direction
         end
         if self.followYSpeed then
             local diff = (registry.player.y - self.y)
             local direction = diff ~= 0 and (diff / math.abs(diff)) or 0
-            followYSpeed = math.max(math.abs(self.followYSpeed), math.abs(playerVelY * self.behindFactor)) * direction
+            followYSpeed = math.max(math.abs(self.followYSpeed), playerVelY * self.behindFactor * direction) * direction
         end
 
         self.body:setLinearVelocity( followXSpeed, followYSpeed )
