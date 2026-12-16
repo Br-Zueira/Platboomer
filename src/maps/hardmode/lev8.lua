@@ -24,10 +24,11 @@ level.layout = {
 }
 
 level.props = {
-    { id = 10, x = 32*10 + 16, y = -32*5 - 16, orientation = 0, data = { name = "dispenser" } },
+    { id = 10, x = 32*10 + 16, y = -32*6 - 16, orientation = 0, data = { name = "dispenser", amount = 5 } },
+    { id = 3, x = 32*10 + 16, y = -32*0 - 8, orientation = 0, data = {} },
 
-    { id = 9, x = 32*20 + 4, y = -32*25 + 16, orientation = 0, data = { height = 32*40 } },
-    { id = 9, x = 32*20 + 4, y = 32*3 + 16, orientation = 0, data = { height = 32*3 } },
+    { id = 9, x = 32*20 + 4, y = -32*24 + 16, orientation = 0, data = { height = 32*40 } },
+    { id = 9, x = 32*20 + 4, y = 32*3, orientation = 0, data = { height = 32*4 } },
 
     { id = 4, x = 32*29 + 16, y = 32*5 - 8, orientation = 0, data = { name = "pushBtn" } },
     { id = 5, x = 32*36 + 16, y = 32*5 + 8, orientation = 90, data = { height = 32*3, activatorName = "pushBtn" } },
