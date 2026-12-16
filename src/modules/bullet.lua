@@ -83,6 +83,15 @@ function Bullet:explode()
                 elseif other.type == "ExplodeButton" then
                     other:activate()
                     return true
+                -- Destroys fragile tiles
+                elseif other.type == "Tile" and other.isFragile then
+                    for i, t in ipairs(levelLoader.tiles) do
+                        if t == other then
+                            table.remove(levelLoader.tiles, i)
+                            other:destroy()
+                            return true
+                        end
+                    end
                 end
             end
 

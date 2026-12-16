@@ -3,9 +3,11 @@ local Laser = {
     width = 8, height = 64, middleWidth = 0,
     color = {1.0, 0.0, 0.0, 1.0}, auraColor = {1.0, 0.0, 0.0, 0.5},
     type = "Laser", activated = false, isLethal = true,
-    activatorName = ""
+    activatorName = "", behindFactor = 0.75
 }
 Laser.__index = Laser
+
+local registry = require("modules.registry")
 
 function Laser.new(x, y, orientation, data)
     local self = setmetatable({}, Laser)
@@ -14,8 +16,11 @@ function Laser.new(x, y, orientation, data)
     self.orientation = orientation
     if data.width then self.width = data.width end
     if data.height then self.height = data.height end
+    self.followXSpeed = data.followXSpeed
+    self.followYSpeed = data.followYSpeed
+    if data.behindFactor then self.behindFactor = data.behindFactor end
     self.activatorName = data.activatorName
-    self.body = love.physics.newBody(World, self.x, self.y, data.spinningSpeed and "kinematic" or "static")
+    self.body = love.physics.newBody(World, self.x, self.y, (data.spinningSpeed or data.followXSpeed or data.followYSpeed) and "kinematic" or "static")
     self.body:setUserData(self)
     self.body:setFixedRotation(false)
     self.body:setAngularDamping(0)
@@ -29,8 +34,30 @@ function Laser.new(x, y, orientation, data)
 end
 
 function Laser:update(dt)
-    -- Updates orientation
-    if self.body then self.orientation = math.deg(self.body:getAngle()) end
+    -- Avoid crashing
+    if self.body then 
+        -- Updates orientation and position
+        self.orientation = math.deg(self.body:getAngle())
+        self.x, self.y = self.body:getPosition()
+
+        local playerVelX, playerVelY = registry.player.body:getLinearVelocity()
+
+        local followXSpeed, followYSpeed = 0, 0
+
+        -- Chooses whats faster (min chasing speed or player speed) and goes to player direction
+        if self.followXSpeed then
+            local diff = (registry.player.x - self.x)
+            local direction = diff ~= 0 and (diff / math.abs(diff)) or 0
+            followXSpeed = math.max(math.abs(self.followXSpeed), math.abs(playerVelX * self.behindFactor)) * direction
+        end
+        if self.followYSpeed then
+            local diff = (registry.player.y - self.y)
+            local direction = diff ~= 0 and (diff / math.abs(diff)) or 0
+            followYSpeed = math.max(math.abs(self.followYSpeed), math.abs(playerVelY * self.behindFactor)) * direction
+        end
+
+        self.body:setLinearVelocity( followXSpeed, followYSpeed )
+    end
 
     -- All existent bodies in the world (duh)
     local allBodies = World:getBodies()

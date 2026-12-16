@@ -91,6 +91,7 @@ function levelLoader.loadLevel(levelid)
         while j <= #row do
             local id = row[j]
 
+            -- Normal tiles
             if id == 1 then
                 local startCol = j
                 while j <= #row and row[j] == 1 do
@@ -104,7 +105,7 @@ function levelLoader.loadLevel(levelid)
                 local x = ((startCol - 1) * meter) + (width/2)
                 local y = ((i - 1) * meter) + (height/2)
 
-                table.insert(levelLoader.tiles, tile.new(x, y, width, height))
+                table.insert(levelLoader.tiles, tile.new(x, y, width, height, false))
             elseif id == 2 then
                 -- Kills momentum
                 registry.player.body:setLinearVelocity(0, 0)
@@ -118,6 +119,21 @@ function levelLoader.loadLevel(levelid)
                 registry.player.timer = registry.player.cooldown
 
                 j = j + 1
+            -- Fragile tiles
+            elseif id == 3 then
+                local startCol = j
+                while j <= #row and row[j] == 3 do
+                    j = j + 1
+                end
+                local endCol = j - 1
+                local numTiles = (endCol - startCol + 1)
+
+                local width = meter * numTiles
+                local height = meter
+                local x = ((startCol - 1) * meter) + (width/2)
+                local y = ((i - 1) * meter) + (height/2)
+
+                table.insert(levelLoader.tiles, tile.new(x, y, width, height, true))
             else
                 j = j + 1
             end
