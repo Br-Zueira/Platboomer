@@ -1,7 +1,7 @@
 local Explodeme = {
     x = 0, y = 0,
     width = 32, height = 32,
-    color = {0.0, 0.75, 1.0, 1.0},
+    color = {0.0, 0.75, 1.0, 1.0}, lockedColor = {0.0, 0.25, 0.5, 1.0},
     type = "Explodeme"
 }
 Explodeme.__index = Explodeme
@@ -15,6 +15,7 @@ function Explodeme.new(x, y, _, data)
     self.levelId = data.levelId
     self.hideLevel = data.hideLevel
     self.hardmode = data.hardmode
+    self.locked = data.locked
     self.body = love.physics.newBody(World, self.x, self.y, "static")
     self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
@@ -37,7 +38,12 @@ function Explodeme.new(x, y, _, data)
 end
 
 function Explodeme:draw()
-    love.graphics.setColor(self.color)
+    if self.locked then 
+        love.graphics.setColor(self.lockedColor)
+    else 
+        love.graphics.setColor(self.color)
+    end
+
     love.graphics.rectangle("fill",
         self.x - self.width/2, self.y - self.height/2,
         self.width, self.height

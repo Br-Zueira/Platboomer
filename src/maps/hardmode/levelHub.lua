@@ -21,7 +21,9 @@ local explodeMeHeight = 10
 
 while registry.levelSchema[i] do
     -- Explodeme list
-    table.insert(level.props, { id = 2, x = 32*(i*(gap+1)) + 16, y = -32*explodeMeHeight -16, orientation = 0, data = { levelId = i, hardmode = true } })
+    local data = registry.savefile[tostring(i - 1)]
+    local unlocked = i == 1 or (data and data["hard"] and type(data["hard"]) == "table")
+    table.insert(level.props, { id = 2, x = 32*(i*(gap+1)) + 16, y = -32*explodeMeHeight -16, orientation = 0, data = { levelId = i, hardmode = true, locked = not unlocked } })
 
     -- Tiles
     for _ = 1, gap + 1 do

@@ -74,7 +74,7 @@ function Bullet:explode()
             local other = body:getUserData()
             if other.type and distance <= (blastRadiusPx * 0.9) / 3 then -- Must be at the yellow sphere (almost be directly hit) to actually trigger the props
                 -- Goal
-                if other.type == "Explodeme" then
+                if other.type == "Explodeme" and not other.locked then
                     levelLoader.gotonext = true
                     levelLoader.gotolevelid = other.levelId -- Allows going to specific level (useful for level hub)
                     levelLoader.hardmode = other.hardmode -- Allows going to hardmode levels
