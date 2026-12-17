@@ -54,9 +54,12 @@ function levelLoader.loadLevel(levelid)
     -- Resets state
     levelLoader.gotolevelid = nil
     levelLoader.gotonext = false
+    if levelLoader.loadedLevel ~= levelid then
+        registry.player.levelDeaths = 0
+        registry.player.levelBullets = 0
+    end
 
     local levelname = levelLoader.levelSchema[levelid]
-    if levelid == "LevelHUB" then registry.player.deaths = 0 end -- Resets deaths when back to level hub
 
     local meter = love.physics.getMeter()
 

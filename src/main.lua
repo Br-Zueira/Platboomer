@@ -138,6 +138,9 @@ function love.mousepressed(x, y, button)
 
         -- FIRE IN THE HOLE!
         Bullet.new(player.x, player.y, angle)
+
+        player.bullets = player.bullets + 1
+        player.levelBullets = player.levelBullets + 1
     elseif button == 2 then
         -- Teleportation cheat
         if not cheatsEnabled then return end

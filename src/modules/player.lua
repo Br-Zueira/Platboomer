@@ -3,8 +3,8 @@ local Player = {
     width = 32, height = 64,
     color = {0.0, 1.0, 0.0, 1.0},
     immortalColor = {0.0, 0.0, 1.0, 1.0},
-    type = "Player", walkSpeed = 2048,
-    maxWalkSpeed = 512, deaths = 0,
+    type = "Player", walkSpeed = 2048, maxWalkSpeed = 512,
+    deaths = 0, levelDeaths = 0, bullets = 0, levelBullets = 0,
     cooldown = 0.5, timer = 0,
     immortal = false
 }
@@ -66,6 +66,7 @@ function Player:kill()
     if self.immortal then return end
     self.dead = false
     self.deaths = self.deaths + 1
+    self.levelDeaths = self.levelDeaths + 1
     levelLoader.loadLevel(levelLoader.loadedLevel)
 end
 

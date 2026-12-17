@@ -51,16 +51,38 @@ function Ui.drawDebugUi(font, camera, meter)
     -- Margin between UI elements
     local margin = 10
 
+    -- Deaths and bullets
+    love.graphics.print(
+        "Deaths (On this level): " .. registry.player.levelDeaths,
+        10, margin + fontHeight
+    )
+
+    love.graphics.print(
+        "Bullets fired: " .. registry.player.bullets,
+        10, margin + fontHeight * 2
+    )
+
+    love.graphics.print(
+        "Bullets fired (On this level): " .. registry.player.levelBullets,
+        10, margin + fontHeight * 3
+    )
+
+    -- Hardmode
+    love.graphics.print(
+        "Hardmode: " .. (levelLoader.isCurrentLevelHardmode and "True" or "False"),
+        10, margin + fontHeight * 4
+    )
+
     -- Player absolute coordinates (in px and in meters)
     love.graphics.print(
         "Player: X: " .. math.floor(registry.player.x) ..
         " Y: " .. math.floor(registry.player.y),
-        10, margin + fontHeight
+        10, margin + fontHeight * 5
     )
     love.graphics.print(
         "Player (Grid Coordinates): X: " .. math.floor(registry.player.x / meter)..
         " Y: " .. math.floor(registry.player.y / meter),
-        10, margin + fontHeight * 2
+        10, margin + fontHeight * 6
     )
 
     -- Mouse absolute coordinates (in px and in meters)
@@ -71,12 +93,12 @@ function Ui.drawDebugUi(font, camera, meter)
     love.graphics.print(
         "Mouse: X: " .. mouseX ..
         " Y: " .. mouseY,
-        10, margin + fontHeight * 3
+        10, margin + fontHeight * 7
     )
     love.graphics.print(
         "Mouse (Grid Coordinates): X: " .. math.floor(mouseX / meter)..
         " Y: " .. math.floor(mouseY / meter),
-        10, margin + fontHeight * 4
+        10, margin + fontHeight * 8
     )
 
     -- Draws arrow indicating player movement vector
@@ -91,7 +113,7 @@ function Ui.drawDebugUi(font, camera, meter)
     -- If speed too low, dont draw the arrow
     if vecIntensity > meter then
         love.graphics.push()
-            love.graphics.translate(10 + triangleSize/2 * math.sqrt(2), margin*2 + fontHeight * 5 + triangleSize/2 * math.sqrt(2))
+            love.graphics.translate(10 + triangleSize/2 * math.sqrt(2), margin + fontHeight * 9 + triangleSize * math.sqrt(2))
             love.graphics.rotate(vecAngle)
 
             local x1 = -half
@@ -112,12 +134,6 @@ function Ui.drawDebugUi(font, camera, meter)
             love.graphics.polygon("fill", x1, y1, x2, y2, x3, y3)
         love.graphics.pop()
     end
-
-    love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
-    love.graphics.print(
-        "Hardmode: " .. (levelLoader.isCurrentLevelHardmode and "True" or "False"),
-        10, margin*2 + fontHeight * 6 + triangleSize
-    )
 end
 
 function Ui.drawPassingLevelFeedback()
