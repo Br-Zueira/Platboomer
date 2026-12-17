@@ -67,22 +67,32 @@ function Ui.drawDebugUi(font, camera, meter)
         10, margin + fontHeight * 3
     )
 
+    love.graphics.print(
+        "Elapsed time: " .. registry.player.time,
+        10, margin + fontHeight * 4
+    )
+
+    love.graphics.print(
+        "Elapsed time (On this level): " .. registry.player.levelTime,
+        10, margin + fontHeight * 5
+    )
+
     -- Hardmode
     love.graphics.print(
         "Hardmode: " .. (levelLoader.isCurrentLevelHardmode and "True" or "False"),
-        10, margin + fontHeight * 4
+        10, margin + fontHeight * 6
     )
 
     -- Player absolute coordinates (in px and in meters)
     love.graphics.print(
         "Player: X: " .. math.floor(registry.player.x) ..
         " Y: " .. math.floor(registry.player.y),
-        10, margin + fontHeight * 5
+        10, margin + fontHeight * 7
     )
     love.graphics.print(
         "Player (Grid Coordinates): X: " .. math.floor(registry.player.x / meter)..
         " Y: " .. math.floor(registry.player.y / meter),
-        10, margin + fontHeight * 6
+        10, margin + fontHeight * 8
     )
 
     -- Mouse absolute coordinates (in px and in meters)
@@ -93,12 +103,12 @@ function Ui.drawDebugUi(font, camera, meter)
     love.graphics.print(
         "Mouse: X: " .. mouseX ..
         " Y: " .. mouseY,
-        10, margin + fontHeight * 7
+        10, margin + fontHeight * 9
     )
     love.graphics.print(
         "Mouse (Grid Coordinates): X: " .. math.floor(mouseX / meter)..
         " Y: " .. math.floor(mouseY / meter),
-        10, margin + fontHeight * 8
+        10, margin + fontHeight * 10
     )
 
     -- Draws arrow indicating player movement vector
@@ -113,7 +123,7 @@ function Ui.drawDebugUi(font, camera, meter)
     -- If speed too low, dont draw the arrow
     if vecIntensity > meter then
         love.graphics.push()
-            love.graphics.translate(10 + triangleSize/2 * math.sqrt(2), margin + fontHeight * 9 + triangleSize * math.sqrt(2))
+            love.graphics.translate(10 + triangleSize/2 * math.sqrt(2), margin + fontHeight * 11 + triangleSize * math.sqrt(2))
             love.graphics.rotate(vecAngle)
 
             local x1 = -half

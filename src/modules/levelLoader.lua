@@ -1,6 +1,7 @@
 local tile = require("modules.tile")
 local registry = require("modules.registry")
 local fireball = require("modules.fireball")
+local save = require("modules.save")
 
 local levelLoader = {}
 
@@ -11,7 +12,13 @@ levelLoader.levelHeight = 0
 levelLoader.gotonext = false
 levelLoader.hardmode = false
 levelLoader.gotolevelid = nil
+levelLoader.comingFromHub = false
 levelLoader.bulletClear = function() end
+
+-- Loads saved data
+local savefile = save.loadJson("save")
+if not savefile then savefile = {} end
+registry.savefile = savefile
 
 levelLoader.constructors = {
     [1] = require("props.crate"),
@@ -54,10 +61,32 @@ function levelLoader.loadLevel(levelid)
     -- Resets state
     levelLoader.gotolevelid = nil
     levelLoader.gotonext = false
-    if levelLoader.loadedLevel ~= levelid then
-        registry.player.levelDeaths = 0
-        registry.player.levelBullets = 0
+
+    -- Manages save
+    local isNewLevel = levelLoader.loadedLevel ~= levelid and levelLoader.loadedLevel ~= 0
+    if isNewLevel and not levelLoader.comingFromHub then
+        -- Information to access the correct data slot
+        local key = tostring(levelLoader.loadedLevel)
+        local mode = levelLoader.isCurrentLevelHardmode and "hard" or "normal"
+
+        -- Avoids nil accessing error
+        if not savefile[key] then savefile[key] = {} end
+
+        -- Actually save things
+        local data = savefile[key][mode]
+        savefile[key][mode] = {
+            deaths = math.min((data and data.deaths) or math.huge, registry.player.levelDeaths),
+            bullets = math.min((data and data.bullets) or math.huge, registry.player.levelBullets),
+            time = math.min((data and data.time) or math.huge, registry.player.levelTime)
+        }
+        save.saveJson("save", savefile)
     end
+
+    -- Resets state
+    registry.player.levelDeaths = 0
+    registry.player.levelBullets = 0
+    registry.player.levelTime = 0
+    levelLoader.comingFromHub = false
 
     local levelname = levelLoader.levelSchema[levelid]
 

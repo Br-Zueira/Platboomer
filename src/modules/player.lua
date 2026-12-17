@@ -4,7 +4,7 @@ local Player = {
     color = {0.0, 1.0, 0.0, 1.0},
     immortalColor = {0.0, 0.0, 1.0, 1.0},
     type = "Player", walkSpeed = 2048, maxWalkSpeed = 512,
-    deaths = 0, levelDeaths = 0, bullets = 0, levelBullets = 0,
+    deaths = 0, levelDeaths = 0, bullets = 0, levelBullets = 0, time = 0, levelTime = 0,
     cooldown = 0.5, timer = 0,
     immortal = false
 }
@@ -40,6 +40,9 @@ function Player:update(dt)
     if self.y > levelLoader.levelHeight + love.physics:getMeter() * 3 then self.dead = true end
 
     self.timer = math.max(0, self.timer - dt)
+
+    self.time = self.time + dt
+    self.levelTime = self.levelTime + dt
 end
 
 function Player:draw()

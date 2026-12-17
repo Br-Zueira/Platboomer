@@ -6,6 +6,8 @@ local Explodeme = {
 }
 Explodeme.__index = Explodeme
 
+local registry = require("modules.registry")
+
 function Explodeme.new(x, y, _, data)
     local self = setmetatable({}, Explodeme)
     self.x = x
@@ -21,7 +23,12 @@ function Explodeme.new(x, y, _, data)
 
     -- Preloads necessary variables for rendering the explodeme associated level, if any
     if self.levelId then
-        self.text = "Level " .. self.levelId
+        local levelData = registry.savefile[tostring(self.levelId)]
+        local specificLeveldata = levelData and levelData[self.hardmode and "hard" or "normal"] or nil
+        self.text = "Level " .. self.levelId .. 
+                    "\nLeast deaths: " .. (specificLeveldata and specificLeveldata.deaths or "--") ..
+                    "\nLeast bullets: " .. (specificLeveldata and specificLeveldata.bullets or "--") ..
+                    "\nLeast time: " .. (specificLeveldata and specificLeveldata.time or "--")
         self.font = love.graphics.newFont(20)
         self.textWidth = self.font:getWidth(self.text)
         self.textHeight = self.font:getHeight()
@@ -40,7 +47,7 @@ function Explodeme:draw()
     if self.levelId and not self.hideLevel then
         love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
         love.graphics.setFont(self.font)
-        love.graphics.print(self.text, self.x - self.textWidth/2, self.y - self.textHeight/2 - self.height - 10)
+        love.graphics.printf(self.text, self.x - self.textWidth/2, self.y - self.textHeight*3 - self.height - 10, self.textWidth, "center")
     end
 end
 

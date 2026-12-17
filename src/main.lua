@@ -170,6 +170,7 @@ function love.keypressed(key)
     elseif key == "h" and paused then
         paused = false
         levelLoader.hardmode = levelLoader.isCurrentLevelHardmode
+        levelLoader.comingFromHub = true
         levelLoader.loadLevel("LevelHUB")
     elseif key == "f10" then
         -- If someone dislikes the shader or think it makes the game harder, they can disable the curvature or the whole shader
