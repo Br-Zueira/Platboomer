@@ -5,7 +5,7 @@ local Player = {
     immortalColor = {0.0, 0.0, 1.0, 1.0},
     type = "Player", walkSpeed = 2048, maxWalkSpeed = 512,
     deaths = 0, levelDeaths = 0, bullets = 0, levelBullets = 0, time = 0, levelTime = 0,
-    cooldown = 0.5, timer = 0,
+    cooldown = 0.5, timer = 0, remainingShots = math.huge,
     immortal = false
 }
 Player.__index = Player
@@ -16,6 +16,7 @@ function Player.new(x, y)
     local self = setmetatable({}, Player)
     self.x = x
     self.y = y
+    self.font = love.graphics.newFont(20)
     self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
     self.body:setUserData(self)
     self.body:setFixedRotation(true)
@@ -56,6 +57,16 @@ function Player:draw()
         self.x - self.width/2, self.y - self.height/2,
         self.width, self.height
     )
+
+    if self.remainingShots ~= math.huge then
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.setFont(self.font)
+        local textWidth = self.font:getWidth(self.remainingShots)
+        local textHeight = self.font:getHeight()
+        love.graphics.print(
+            self.remainingShots, self.x - textWidth/2, self.y - textHeight - self.height - 8
+        )
+    end
 end
 
 function Player:destroy()

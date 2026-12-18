@@ -19,6 +19,7 @@ function Ui.drawShootCooldown()
     love.graphics.circle("fill", x, y, indicatorRadius)
 
     -- Arc that indicates how charged is the next shot
+    if registry.player.remainingShots == 0 then return end
     love.graphics.setColor(1.0, 0.0, 0.0, 1.0)
     love.graphics.arc(
         "fill", x, y, indicatorRadius,

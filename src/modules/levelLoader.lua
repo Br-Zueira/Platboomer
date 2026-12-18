@@ -47,6 +47,7 @@ levelLoader.levelSchema = {
     [6] = "lev6",
     [7] = "lev7",
     [8] = "lev8",
+    [9] = "lev9",
 
     -- End Of Game, similar to EOL - "End Of File"
     ["EOG"] = "ending",
@@ -61,6 +62,7 @@ function levelLoader.loadLevel(levelid)
     -- Resets state
     levelLoader.gotolevelid = nil
     levelLoader.gotonext = false
+    registry.player.remainingShots = math.huge
 
     -- Manages save
     local isNewLevel = levelLoader.loadedLevel ~= levelid and levelLoader.loadedLevel ~= 0
@@ -116,6 +118,10 @@ function levelLoader.loadLevel(levelid)
 
     levelLoader.props = {}
     levelLoader.tiles = {}
+
+    if level.data then
+        registry.player.remainingShots = level.data.maxShots or math.huge
+    end
 
     for i = 1, #level.layout, 1 do
         local row = level.layout[i]

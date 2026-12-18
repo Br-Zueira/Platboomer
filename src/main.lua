@@ -123,8 +123,8 @@ end
 function love.mousepressed(x, y, button)
     -- Shoot
     if button == 1 then
-        -- Dont shoot when paused (duh) or if player cooldown hasnt zeroed yet
-        if paused or player.timer > 0 then return end
+        -- Dont shoot when paused (duh), if player cooldown hasnt zeroed yet or it shots are over
+        if paused or player.timer > 0 or player.remainingShots == 0 then return end
 
         -- Resets cooldown
         player.timer = player.cooldown
@@ -141,6 +141,8 @@ function love.mousepressed(x, y, button)
 
         player.bullets = player.bullets + 1
         player.levelBullets = player.levelBullets + 1
+
+        player.remainingShots = math.max(0, player.remainingShots - 1)
     elseif button == 2 then
         -- Teleportation cheat
         if not cheatsEnabled then return end
