@@ -26,10 +26,27 @@ function Explodeme.new(x, y, _, data)
     if self.levelId then
         local levelData = registry.savefile[tostring(self.levelId)]
         local specificLeveldata = levelData and levelData[self.hardmode and "hard" or "normal"] or nil
+
+        local deaths = specificLeveldata and specificLeveldata.deaths or "--"
+        local bullets = specificLeveldata and specificLeveldata.bullets or "--"
+        local time = "--"
+        if specificLeveldata and specificLeveldata.time then
+            local totalMilliseconds = math.floor(specificLeveldata.time * 1000)
+            local hours = math.floor(totalMilliseconds / 3600000)
+            local minutes = math.floor(totalMilliseconds / 60000) % 60
+            local seconds = math.floor(totalMilliseconds / 1000) % 60
+            local milliseconds = totalMilliseconds % 1000
+
+            if hours > 0 then
+                time = string.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, milliseconds)
+            else
+                time = string.format("%02d:%02d.%03d", minutes, seconds, milliseconds)
+            end
+        end
         self.text = "Level " .. self.levelId .. 
-                    "\nLeast deaths: " .. (specificLeveldata and specificLeveldata.deaths or "--") ..
-                    "\nLeast bullets: " .. (specificLeveldata and specificLeveldata.bullets or "--") ..
-                    "\nLeast time: " .. (specificLeveldata and specificLeveldata.time or "--")
+                    "\nLeast deaths: " .. deaths ..
+                    "\nLeast bullets: " .. bullets ..
+                    "\nLeast time: " .. time
         self.font = love.graphics.newFont(20)
         self.textWidth = self.font:getWidth(self.text)
         self.textHeight = self.font:getHeight()

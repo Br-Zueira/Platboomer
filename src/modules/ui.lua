@@ -67,13 +67,28 @@ function Ui.drawDebugUi(font, camera, meter)
         10, margin + fontHeight * 3
     )
 
+    -- Time status
+    local totalMilliseconds = math.floor(registry.player.time * 1000)
+    local hours = math.floor(totalMilliseconds / 3600000)
+    local minutes = math.floor(totalMilliseconds / 60000) % 60
+    local seconds = math.floor(totalMilliseconds / 1000) % 60
+    local milliseconds = totalMilliseconds % 1000
+
+    local time = string.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, milliseconds)
     love.graphics.print(
-        "Elapsed time: " .. registry.player.time,
+        "Elapsed time: " .. time,
         10, margin + fontHeight * 4
     )
 
+    local totalLevelMilliseconds = math.floor(registry.player.levelTime * 1000)
+    local levelHours = math.floor(totalLevelMilliseconds / 3600000)
+    local levelMinutes = math.floor(totalLevelMilliseconds / 60000) % 60
+    local levelSeconds = math.floor(totalLevelMilliseconds / 1000) % 60
+    local levelMilliseconds = totalLevelMilliseconds % 1000
+
+    local levelTime = string.format("%02d:%02d:%02d.%03d", levelHours, levelMinutes, levelSeconds, levelMilliseconds)
     love.graphics.print(
-        "Elapsed time (On this level): " .. registry.player.levelTime,
+        "Elapsed time (On this level): " .. levelTime,
         10, margin + fontHeight * 5
     )
 
