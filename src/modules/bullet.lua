@@ -11,6 +11,7 @@ Bullet.__index = Bullet
 
 local levelLoader = require("modules.levelLoader")
 local fireball = require("modules.fireball")
+local sfx = require("modules.sfx")
 
 Bullet.bulletList = {}
 
@@ -52,7 +53,9 @@ function Bullet:explode()
     -- Converts from meters to pixels
     local blastRadiusPx = self.blastRadius * love.physics.getMeter()
 
+    -- Visual and sound effects
     fireball.new(self.x, self.y, blastRadiusPx)
+    sfx.effects["explosion"]:clone():play()
 
     -- Get all fixtures in a square
     World:queryBoundingBox(
@@ -78,6 +81,7 @@ function Bullet:explode()
                     levelLoader.gotonext = true
                     levelLoader.gotolevelid = other.levelId -- Allows going to specific level (useful for level hub)
                     levelLoader.hardmode = other.hardmode -- Allows going to hardmode levels
+                    sfx.effects["explodeme"]:clone():play()
                     return true
                 -- Button activated by near explosion
                 elseif other.type == "ExplodeButton" then

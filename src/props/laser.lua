@@ -8,6 +8,7 @@ local Laser = {
 Laser.__index = Laser
 
 local registry = require("modules.registry")
+local sfx = require("modules.sfx")
 
 function Laser.new(x, y, orientation, data)
     local self = setmetatable({}, Laser)
@@ -86,11 +87,11 @@ function Laser:update(dt)
             local oa = fa:getUserData()
             local ob = fb:getUserData()
 
-            if oa.type == "Player" then oa:kill() end
-            if ob.type == "Player" then ob:kill() end
+            if oa.type == "Player" then oa:kill() sfx.effects["disentegrate"]:clone():play() end
+            if ob.type == "Player" then ob:kill() sfx.effects["disentegrate"]:clone():play() end
 
-            if oa.type == "Bullet" then oa:explode() end
-            if ob.type == "Bullet" then ob:explode() end
+            if oa.type == "Bullet" then oa:explode() sfx.effects["disentegrate"]:clone():play() end
+            if ob.type == "Bullet" then ob:explode() sfx.effects["disentegrate"]:clone():play() end
         end
     end
 end

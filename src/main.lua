@@ -5,6 +5,7 @@ local levelLoader = require("modules.levelLoader")
 local registry = require("modules.registry")
 local fireball = require("modules.fireball")
 local ui = require("modules.ui")
+local sfx = require("modules.sfx")
 
 local player = {}
 local camera = {}
@@ -143,6 +144,8 @@ function love.mousepressed(x, y, button)
         player.levelBullets = player.levelBullets + 1
 
         player.remainingShots = math.max(0, player.remainingShots - 1)
+
+        sfx.effects["shoot"]:clone():play()
     elseif button == 2 then
         -- Teleportation cheat
         if not cheatsEnabled then return end
@@ -157,6 +160,11 @@ end
 function love.keypressed(key)
     -- Pauses and unpauses game
     if key == "escape" or key == "p" then
+        if paused then
+            sfx.effects["deactivated"]:clone():play()
+        else
+            sfx.effects["activated"]:clone():play()
+        end
         paused = not paused
     elseif (key == "u" or key == "r") and not levelLoader.gotonext then
         -- Quick "reset" button 

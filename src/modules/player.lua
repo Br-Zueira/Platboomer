@@ -11,6 +11,7 @@ local Player = {
 Player.__index = Player
 
 local levelLoader = require("modules.levelLoader")
+local sfx = require("modules.sfx")
 
 function Player.new(x, y)
     local self = setmetatable({}, Player)
@@ -82,6 +83,7 @@ function Player:kill()
     self.deaths = self.deaths + 1
     self.levelDeaths = self.levelDeaths + 1
     levelLoader.loadLevel(levelLoader.loadedLevel)
+    sfx.effects["death"]:clone():play()
 end
 
 return Player

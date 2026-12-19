@@ -9,6 +9,8 @@ local PushButton = {
 }
 PushButton.__index = PushButton
 
+local sfx = require("modules.sfx")
+
 function PushButton.new(x, y, orientation, data)
     local self = setmetatable({}, PushButton)
     self.x = x
@@ -26,17 +28,23 @@ function PushButton.new(x, y, orientation, data)
 end
 
 function PushButton:update(dt)
-    -- Resets activated state
-    self.activated = false
-
     -- Checks for any contact
     if not self.body then return end
     for _, contact in ipairs(self.body:getContacts()) do
         if contact:isTouching() then
+            if not self.activated then sfx.effects["activated"]:play() end -- Calls SFX play for a single frame
             self.activated = true
-            break
+            return
         end
     end
+
+    -- Calls SFX play for a single frame
+    if self.activated then
+        sfx.effects["deactivated"]:play()
+    end
+
+    -- Resets activated state
+    self.activated = false
 end
 
 function PushButton:draw()

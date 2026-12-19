@@ -7,7 +7,7 @@ local Fizzler = {
 }
 Fizzler.__index = Fizzler
 
-local register = require("modules.registry")
+local sfx = require("modules.sfx")
 
 function Fizzler.new(x, y, orientation, data)
     local self = setmetatable({}, Fizzler)
@@ -52,11 +52,11 @@ function Fizzler:update(dt)
             local oa = fa:getUserData()
             local ob = fb:getUserData()
 
-            if oa.type ~= "Player" and oa ~= self then oa.dead = true end
-            if ob.type ~= "Player" and ob ~= self then ob.dead = true end
+            if oa.type ~= "Player" and oa ~= self then oa.dead = true sfx.effects["disentegrate"]:clone():play() end
+            if ob.type ~= "Player" and ob ~= self then ob.dead = true sfx.effects["disentegrate"]:clone():play() end
 
-            if oa.type == "Bullet" then oa:destroy() end
-            if ob.type == "Bullet" then ob:destroy() end
+            if oa.type == "Bullet" then oa:destroy() sfx.effects["disentegrate"]:clone():play() end
+            if ob.type == "Bullet" then ob:destroy() sfx.effects["disentegrate"]:clone():play() end
         end
     end
 end

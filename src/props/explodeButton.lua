@@ -10,6 +10,8 @@ local ExplodeButton = {
 }
 ExplodeButton.__index = ExplodeButton
 
+local sfx = require("modules.sfx")
+
 function ExplodeButton.new(x, y, orientation, data)
     local self = setmetatable({}, ExplodeButton)
     self.x = x
@@ -29,8 +31,11 @@ end
 function ExplodeButton:update(dt)
     -- Decreases the timer and deactivates the button when timer gets to 0
     self.timer = math.max(0, self.timer - dt)
-    if self.timer == 0 then
+    if self.timer == 0 and self.activated then
         self.activated = false
+
+        -- SFX
+        sfx.effects["deactivated"]:clone():play()
     end
 end
 
@@ -38,6 +43,9 @@ function ExplodeButton:activate()
     -- Activates the button (called by the bullet if the bullet explodes near enough)
     self.activated = true
     self.timer = self.cooldown
+
+    -- SFX
+    sfx.effects["activated"]:clone():play()
 end
 
 function ExplodeButton:draw()

@@ -8,6 +8,9 @@ local Clocker = {
 }
 Clocker.__index = Clocker
 
+local registry = require("modules.registry")
+local sfx = require("modules.sfx")
+
 function Clocker.new(x, y, _, data)
     local self = setmetatable({}, Clocker)
     self.x = x
@@ -40,6 +43,15 @@ function Clocker:update(dt)
 
         -- Inverts state
         self.activated = not self.activated
+
+        -- Plays SFX if near player
+        local meter = love.physics.getMeter()
+        local dx = registry.player.x - self.x
+        local dy = registry.player.y - self.y
+        local dist = math.sqrt(dx*dx + dy*dy)
+        local volume = math.max(0.0, math.min(1.0, 1.0 - dist/(10*meter)))
+        sfx.effects["clocker"]:setVolume(volume)
+        sfx.effects["clocker"]:clone():play()
     end
 end
 

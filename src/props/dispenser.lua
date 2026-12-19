@@ -8,6 +8,7 @@ Dispenser.__index = Dispenser
 
 local registry = require("modules.registry")
 local crate = require("props.crate")
+local sfx = require("modules.sfx")
 
 function Dispenser.new(x, y, _, data)
     local self = setmetatable({}, Dispenser)
@@ -38,10 +39,14 @@ function Dispenser:update(dt)
     end
 
     if not alreadySpawned and self.amount >= 1 then
+        -- Spawns a crate
         self.amount = math.max(0, self.amount - 1)
         table.insert(registry.props,
             crate.new(self.x, self.y + love.physics.getMeter(), 0, {name = crateName})
         )
+
+        -- SFX
+        sfx.effects["dispenser"]:clone():play()
     end
 end
 
