@@ -13,6 +13,7 @@ levelLoader.gotonext = false
 levelLoader.hardmode = false
 levelLoader.gotolevelid = nil
 levelLoader.comingFromHub = false
+levelLoader.loadedLevelHard = false
 levelLoader.bulletClear = function() end
 
 -- Loads saved data
@@ -69,7 +70,7 @@ function levelLoader.loadLevel(levelid)
     if isNewLevel and not levelLoader.comingFromHub then
         -- Information to access the correct data slot
         local key = tostring(levelLoader.loadedLevel)
-        local mode = levelLoader.isCurrentLevelHardmode and "hard" or "normal"
+        local mode = levelLoader.loadedLevelHard and "hard" or "normal"
 
         -- Avoids nil accessing error
         if not savefile[key] then savefile[key] = {} end
@@ -83,6 +84,7 @@ function levelLoader.loadLevel(levelid)
         }
         save.saveJson("save", savefile)
     end
+    registry.savefile = savefile
 
     -- Resets state
     registry.player.levelDeaths = 0
@@ -90,16 +92,20 @@ function levelLoader.loadLevel(levelid)
     registry.player.levelTime = 0
     levelLoader.comingFromHub = false
 
+    -- Loads the new level
     local levelname = levelLoader.levelSchema[levelid]
-
-    local meter = love.physics.getMeter()
-
     local level = {}
+    local modulePath = ""
     if levelLoader.isCurrentLevelHardmode then
-        level = require("maps.hardmode." .. levelname)
+        modulePath = "maps.hardmode." .. levelname
     else
-        level = require("maps.normalmode." .. levelname)
+        modulePath = "maps.normalmode." .. levelname
     end
+
+    package.loaded[modulePath] = nil
+    level = require(modulePath)
+
+    levelLoader.loadedLevelHard = levelLoader.isCurrentLevelHardmode and true or false
     levelLoader.hardmode = false
     levelLoader.loadedLevel = levelid
 
@@ -123,6 +129,8 @@ function levelLoader.loadLevel(levelid)
         registry.player.remainingShots = level.data.maxShots or math.huge
     end
 
+    -- Creates the new level from the data
+    local meter = love.physics.getMeter()
     for i = 1, #level.layout, 1 do
         local row = level.layout[i]
         local j = 1
