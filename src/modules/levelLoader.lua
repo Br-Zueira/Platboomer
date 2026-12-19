@@ -33,6 +33,8 @@ levelLoader.constructors = {
     [9] = require("props.fizzler"),
     [10] = require("props.dispenser"),
     [11] = require("props.label"),
+    [12] = require("props.movingPlat"),
+    [13] = require("props.saw")
 }
 
 levelLoader.levelSchema = {
@@ -50,6 +52,7 @@ levelLoader.levelSchema = {
     [8] = "lev8",
     [9] = "lev9",
     [10] = "lev10",
+    [11] = "lev11",
 
     -- End Of Game, similar to EOL - "End Of File"
     ["EOG"] = "ending",

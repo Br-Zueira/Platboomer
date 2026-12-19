@@ -100,6 +100,11 @@ function love.update(dt)
     steps = math.min(steps, maxSteps)
     local subtick = dt / steps
 
+    -- Fast wind cheat
+    if love.keyboard.isDown("5") and cheatsEnabled then
+        subtick = subtick * 5
+    end
+
     for _ = 1, steps do
         if not levelLoader.gotonext then
             World:update(subtick)

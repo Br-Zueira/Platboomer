@@ -96,6 +96,10 @@ function Bullet:explode()
                             return true
                         end
                     end
+                -- Destroys fragile moving platforms
+                elseif other.type == "MovingPlat" and other.isFragile then
+                    other.isDead = true
+                    return true
                 end
             end
 
