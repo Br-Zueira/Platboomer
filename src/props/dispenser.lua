@@ -13,8 +13,8 @@ function Dispenser.new(x, y, _, data)
     local self = setmetatable({}, Dispenser)
     self.x = x
     self.y = y
-    if data.amount then 
-        self.amount = data.amount
+    if data.amount then
+        self.amount = data.amount + 1
         self.font = love.graphics.newFont(20)
         self.fontHeight = self.font:getHeight()
     end
@@ -56,7 +56,7 @@ function Dispenser:draw()
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.setFont(self.font)
         local fontWidth = self.font:getWidth(self.amount)
-        love.graphics.print(self.amount + 1, self.x - fontWidth/2, self.y - self.height - self.fontHeight/2 - 16)
+        love.graphics.print(self.amount, self.x - fontWidth/2, self.y - self.height - self.fontHeight/2 - 16)
     end
 end
 
