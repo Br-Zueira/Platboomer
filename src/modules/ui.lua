@@ -2,6 +2,7 @@ local registry = require("modules.registry")
 local levelLoader = require("modules.levelLoader")
 
 local Ui = {}
+local sfx = require("modules.sfx")
 
 function Ui.drawShootCooldown()
     -- Cooldown feedback
@@ -27,7 +28,7 @@ function Ui.drawShootCooldown()
     )
 end
 
-function Ui.drawPauseScreen(font)
+function Ui.drawPauseScreen(font, showVolume)
     -- Sets font
     love.graphics.setFont(font)
     local fontHeight = font:getHeight()
@@ -41,6 +42,16 @@ function Ui.drawPauseScreen(font)
     local textWidth = font:getWidth(text)
     love.graphics.setColor(1.0, 1.0, 1.0, 1.0)
     love.graphics.printf(text, VW/2 - textWidth/2, VH/2 - fontHeight, textWidth, "center")
+
+    -- "Volume" text (always shows if muted, shows actual volume just when requested)
+    local text = ""
+    if showVolume then
+        text = "VOLUME: " .. sfx.volume .. (sfx.muted and " [MUTED]" or "")
+    elseif sfx.muted then
+        text = "[VOLUME MUTED]"
+    else return end
+    textWidth = font:getWidth(text)
+    love.graphics.printf(text, VW/2 - textWidth/2, 10 + fontHeight, textWidth, "center")
 end
 
 function Ui.drawDebugUi(font, camera, meter)

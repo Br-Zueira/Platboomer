@@ -24,6 +24,9 @@ function sfx.newAudio(name, length, startTone, endTone, volume, rawRate)
     return source
 end
 
+sfx.volume = 100.0
+sfx.muted = false
+
 sfx.newAudio("explosion", 0.35, 180, 42, 1)
 sfx.newAudio("explodeme", 0.5, 750, 750, 1)
 sfx.newAudio("disentegrate", 0.16, 2200, 120, 0.20)

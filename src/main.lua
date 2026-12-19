@@ -22,10 +22,15 @@ local paused = false
 -- Manages the "freezing" after passing level
 local timertonext = 1
 
+-- Shader data
 local crtCanvas = {}
 local crtShader = {}
 local crtShaderMode = 3
 local accumulatedTime = 0
+
+-- Related to volume
+local showVolumeTime = 1.5
+local showVolumeTimer = 0
 
 function love.load(args)
     love.physics.setMeter(meter)
@@ -80,7 +85,13 @@ function love.update(dt)
     VW, VH = love.graphics.getDimensions()
     accumulatedTime = accumulatedTime + dt
 
-    if paused then camera:update(player) return end
+    -- Stops updating if paused
+    if paused then
+        camera:update(player)
+        showVolumeTimer = math.max(0.0, showVolumeTimer - dt)
+        return
+    end
+    showVolumeTimer = 0
 
     -- Does subtick to make bullets more predictable even on low fps
     local minTick = 1/120
@@ -185,7 +196,25 @@ function love.keypressed(key)
     elseif key == "f10" then
         -- If someone dislikes the shader or think it makes the game harder, they can disable the curvature or the whole shader
         crtShaderMode = (crtShaderMode + 1) % 3 + 1 -- Range [1, 3]
+    elseif key == "m" then
+        -- Mute toggler
+        sfx.effects["activated"]:clone():play() -- Plays an SFX for muting
+        sfx.muted = not sfx.muted -- Toggles muted state
+        if sfx.muted then -- Actually applies (or de-applies) the muted state
+            love.audio.setVolume(0)
+        else
+            love.audio.setVolume(sfx.volume/100.0)
+        end
     end
+end
+
+function love.wheelmoved(_, y)
+    if not paused or y == 0 then return end -- Only changes volume in pause screen while avoiding crashed
+    local direction = y / math.abs(y) -- Either 1 or -1
+    local factor = 5 -- Percentage each mouse movement will add
+    sfx.volume = math.max(0, math.min(100, sfx.volume + direction*factor)) -- Clamps between 0 and 100
+    love.audio.setVolume(sfx.volume/100.0) -- Translates percentage into decimal
+    showVolumeTimer = showVolumeTime -- Resets timer
 end
 
 -- Font data
@@ -227,7 +256,7 @@ function love.draw()
 
     -- Pause screen
     if paused then
-        ui.drawPauseScreen(pausedFont)
+        ui.drawPauseScreen(pausedFont, showVolumeTimer > 0)
     end
 
     love.graphics.setCanvas()
