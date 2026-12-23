@@ -1,7 +1,7 @@
 local Saw = {
     x = 0, y = 0,
     width = 32, height = 32,
-    radius = 32,
+    radius = 30,
     orientation = 0, rotationSpeed = 360,
     color = {0.5, 0.5, 0.5, 1.0}, innerColor = {1.0, 1.0, 1.0, 1.0},
     type = "Saw", isLethal = true

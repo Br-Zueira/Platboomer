@@ -49,7 +49,7 @@ level.props = {
     { id = 10,  x = 32*6 + 16, y = 32*20 + 16, orientation = 0, data = { amount = 0 } },
     { id = 4, x = 32*(#layer - 8) + 16, y = 32*(height + 2) - 8, orientation = 0, data = { name = "pushBtn" } },
     { id = 5, x = 32*(#layer - 1) + 16, y = 32*(height/2 + 1) + 16, orientation = 0, data = { activatorName = "pushBtn", height = (height + 1)*32 } },
-    { id = 2, x = 32*(#layer + 5) + 16, y = 32*(height + 5) + 16, data = {} }
+    { id = 2, x = 32*(#layer + 5) + 16, y = 32*(height + 5) + 16, data = { hardmode = true } }
 }
 
 return level

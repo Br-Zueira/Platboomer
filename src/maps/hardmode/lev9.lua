@@ -65,7 +65,7 @@ for _ = 1, horizontalPatternRepetition do
 end
 
 level.props = {
-    { id = 2, x = 32*(platformOffset + platformWidth + (gapWidth + secondaryPlatformWidth)*horizontalPatternRepetition) + 16, y = 16, orientation = 0, data = {} }
+    { id = 2, x = 32*(platformOffset + platformWidth + (gapWidth + secondaryPlatformWidth)*horizontalPatternRepetition) + 16, y = 16, orientation = 0, data = { hardmode = true } }
 }
 
 return level
