@@ -53,6 +53,7 @@ levelLoader.levelSchema = {
     [9] = "lev9",
     [10] = "lev10",
     [11] = "lev11",
+    [12] = "lev12",
 
     -- End Of Game, similar to EOL - "End Of File"
     ["EOG"] = "ending",
@@ -94,6 +95,7 @@ function levelLoader.loadLevel(levelid)
     registry.player.levelDeaths = 0
     registry.player.levelBullets = 0
     registry.player.levelTime = 0
+    registry.player.vitalProp = nil
     levelLoader.comingFromHub = false
 
     -- Loads the new level
@@ -131,6 +133,7 @@ function levelLoader.loadLevel(levelid)
 
     if level.data then
         registry.player.remainingShots = level.data.maxShots or math.huge
+        registry.player.vitalProp = level.data.vitalProp
     end
 
     -- Creates the new level from the data
@@ -236,12 +239,20 @@ function levelLoader.update(dt)
         if prop.update then prop:update(dt) end
     end
 
+    local vitalProp = registry.player.vitalProp
+    local vitalPropAlive = false
     for i = #levelLoader.props, 1, -1 do
         local p = levelLoader.props[i]
         if p.dead then
             p:destroy()
             table.remove(levelLoader.props, i)
         end
+        if p.name and p.name == vitalProp then
+            vitalPropAlive = true
+        end
+    end
+    if vitalProp and not vitalPropAlive then
+        registry.player.dead = true
     end
 end
 

@@ -17,7 +17,7 @@ function Clocker.new(x, y, _, data)
     self.y = y
     self.name = data.name or ""
     self.time = data.time or 2
-    self.activatedTime = data.activatedTime or data.time
+    self.activatedTime = data.activatedTime or self.time
     self.timer = self.time
     self.activated = data.activated or false
     self.body = love.physics.newBody(World, self.x, self.y, "static")

@@ -17,9 +17,12 @@ function Fizzler.new(x, y, orientation, data)
     if data.width then self.width = data.width end
     if data.height then self.height = data.height end
     self.activatorName = data.activatorName
-    self.body = love.physics.newBody(World, self.x, self.y, "static")
+    self.body = love.physics.newBody(World, self.x, self.y, data.spinningSpeed and "kinematic" or "static")
     self.body:setUserData(self)
+    self.body:setFixedRotation(false)
+    self.body:setAngularDamping(0)
     self.body:setAngle(math.rad(orientation))
+    if data.spinningSpeed then self.body:setAngularVelocity(math.rad(data.spinningSpeed)) end
     self.shape = love.physics.newRectangleShape(self.width, self.height)
     self.fixture = love.physics.newFixture(self.body, self.shape, 1.0)
     self.fixture:setUserData(self)
@@ -30,6 +33,13 @@ end
 function Fizzler:update(dt)
     -- All existent bodies in the world (duh)
     local allBodies = World:getBodies()
+
+    -- Avoid crashing
+    if self.body then 
+        -- Updates orientation and position
+        self.orientation = math.deg(self.body:getAngle())
+        self.x, self.y = self.body:getPosition()
+    end
 
     -- Copy its activator (found by name) state
     self.activated = false
