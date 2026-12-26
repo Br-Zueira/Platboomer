@@ -54,6 +54,7 @@ levelLoader.levelSchema = {
     [10] = "lev10",
     [11] = "lev11",
     [12] = "lev12",
+    [13] = "lev13",
 
     -- End Of Game, similar to EOL - "End Of File"
     ["EOG"] = "ending",
@@ -96,6 +97,7 @@ function levelLoader.loadLevel(levelid)
     registry.player.levelBullets = 0
     registry.player.levelTime = 0
     registry.player.vitalProp = nil
+    registry.player.implosionShot = false
     levelLoader.comingFromHub = false
 
     -- Loads the new level
@@ -134,6 +136,7 @@ function levelLoader.loadLevel(levelid)
     if level.data then
         registry.player.remainingShots = level.data.maxShots or math.huge
         registry.player.vitalProp = level.data.vitalProp
+        registry.player.implosionShot = level.data.implosionShot
     end
 
     -- Creates the new level from the data

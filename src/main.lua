@@ -139,7 +139,7 @@ end
 
 function love.mousepressed(x, y, button)
     -- Shoot
-    if button == 1 then
+    if button == 1 or (player.implosionShot and button == 2) then
         -- Dont shoot when paused (duh), if player cooldown hasnt zeroed yet or it shots are over
         if paused or player.timer > 0 or player.remainingShots == 0 then return end
 
@@ -154,7 +154,7 @@ function love.mousepressed(x, y, button)
         local angle = math.atan2(dy, dx)
 
         -- FIRE IN THE HOLE!
-        Bullet.new(player.x, player.y, angle)
+        Bullet.new(player.x, player.y, angle, button == 2)
 
         player.bullets = player.bullets + 1
         player.levelBullets = player.levelBullets + 1
@@ -162,7 +162,7 @@ function love.mousepressed(x, y, button)
         player.remainingShots = math.max(0, player.remainingShots - 1)
 
         sfx.effects["shoot"]:clone():play()
-    elseif button == 2 then
+    elseif button == 3 then
         -- Teleportation cheat
         if not cheatsEnabled then return end
         local mouseX = camera.x + x

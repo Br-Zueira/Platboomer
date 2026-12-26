@@ -78,7 +78,7 @@ level.props = {
     { id = 4, x = 32*(levelWidth - 2) + 16, y = 32*crateTrackHeight + 24, orientation = 0, data = { name = "pushBtn" } },
     { id = 5, x = 32*(levelWidth - 1) + 16, y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = { activatorName = "pushBtn", height = 32*playerTrackHeight } },
 
-    { id = 2, x = 32*(levelWidth + explodemeRoomWidth/2), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = {} },
+    { id = 2, x = 32*(levelWidth + explodemeRoomWidth/2), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = { hardmode = true } },
 
     { id = 9, x = 32*15, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { activatorName = "fizzlerToggler", height = 32*crateTrackHeight } },
     { id = 8, x = 32*17, y = 32*(crateTrackHeight - 1), orientation = 0, data = { name = "fizzlerToggler", time = fizzlerClockerTime  } },

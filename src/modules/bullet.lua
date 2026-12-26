@@ -2,7 +2,8 @@ local Bullet = {
     x = 0, y = 0,
     speed = 100, direction = 0,
     width = 8, height = 8,
-    blastRadius = 10, color = {1.0, 1.0, 0.0, 1.0},
+    blastRadius = 10, 
+    color = {1.0, 1.0, 0.0, 1.0}, invertedColor = {0.0, 0.0, 1.0, 1.0},
     lifeTime = 10, timer = 0,
     type = "Bullet", dead = false,
     blastPower = 1500
@@ -15,11 +16,12 @@ local sfx = require("modules.sfx")
 
 Bullet.bulletList = {}
 
-function Bullet.new(x, y, direction)
+function Bullet.new(x, y, direction, isImplosion)
     local self = setmetatable({}, Bullet)
     self.x = x
     self.y = y
     self.direction = direction
+    self.isImplosion = isImplosion
     self.body = love.physics.newBody(World, self.x, self.y, "dynamic")
     self.body:setUserData(self)
     self.shape = love.physics.newRectangleShape(self.width, self.height)
@@ -54,7 +56,7 @@ function Bullet:explode()
     local blastRadiusPx = self.blastRadius * love.physics.getMeter()
 
     -- Visual and sound effects
-    fireball.new(self.x, self.y, blastRadiusPx)
+    fireball.new(self.x, self.y, blastRadiusPx, self.isImplosion)
     sfx.effects["explosion"]:clone():play()
 
     -- Get all fixtures in a square
@@ -113,7 +115,7 @@ function Bullet:explode()
             -- Exponential formula to calculate speed
             local t = math.max(0, 1.0 - (distance / blastRadiusPx))
             local curveSharpness = 3
-            local speed = self.blastPower * (t ^ curveSharpness)
+            local speed = self.blastPower * (t ^ curveSharpness) * (self.isImplosion and -1.5 or 1)
 
             -- Kaboom!
             body:applyLinearImpulse(nx * speed, ny * speed)
@@ -123,7 +125,12 @@ function Bullet:explode()
 end
 
 function Bullet:draw()
-    love.graphics.setColor(self.color)
+    if self.isImplosion then
+        love.graphics.setColor(self.invertedColor)
+    else
+        love.graphics.setColor(self.color)
+    end
+
     love.graphics.rectangle("fill",
         self.x - self.width/2,
         self.y - self.height/2,
