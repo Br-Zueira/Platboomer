@@ -56,6 +56,7 @@ levelLoader.levelSchema = {
     [12] = "lev12",
     [13] = "lev13",
     [14] = "lev14",
+    [15] = "lev15",
 
     -- End Of Game, similar to EOL - "End Of File"
     ["EOG"] = "ending",

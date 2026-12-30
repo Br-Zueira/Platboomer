@@ -57,7 +57,7 @@ local explodemeMarginY = 2
 local topRow = {1}
 local bottomRow = {1}
 
--- Level design (TODO)
+-- Level design
 insertSection(topRow, bottomRow, initialPlatSize)
 insertSection(topRow, bottomRow, 250, false, true)
 insertSection(topRow, bottomRow, betweenPlat, true, false)
@@ -93,7 +93,7 @@ end
 -- Puts explodeme
 local x = 32*(levelWidth - explodemeMarginX - 2) + 16
 local y = 32*(#level.layout - explodemeMarginY - 2) + 16
-local explodeme = { id=2, x=x, y=y, orientation=0, data = {} }
+local explodeme = { id=2, x=x, y=y, orientation=0, data = { hardmode = true } }
 table.insert(level.props, explodeme)
 
 -- Puts spawnpoint

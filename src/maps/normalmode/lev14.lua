@@ -57,7 +57,7 @@ local explodemeMarginY = 2
 local topRow = {1}
 local bottomRow = {1}
 
--- Level design (TODO)
+-- Level design
 insertSection(topRow, bottomRow, initialPlatSize)
 insertSection(topRow, bottomRow, 200, false, true)
 insertSection(topRow, bottomRow, betweenPlat, true, false)

@@ -82,7 +82,7 @@ function Laser:update(dt)
     -- Checks for player contact
     if not self.isLethal or not self.body then return end
     for _, contact in ipairs(self.body:getContacts()) do
-        if contact:isTouching() then
+        if contact:isEnabled() and contact:isTouching() then
             local fa, fb = contact:getFixtures()
             local oa = fa:getUserData()
             local ob = fb:getUserData()
