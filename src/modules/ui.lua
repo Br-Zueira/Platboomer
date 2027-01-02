@@ -184,4 +184,9 @@ function Ui.drawDeathCounter(font)
     love.graphics.print("Deaths: " .. registry.player.deaths, 10, 10)
 end
 
+function Ui.drawDescaleFeedback()
+    love.graphics.setColor(0.5, 0.0, 0.5, 0.25)
+    love.graphics.rectangle("fill", 0, 0, VW, VH)
+end
+
 return Ui

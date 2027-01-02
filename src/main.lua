@@ -27,6 +27,7 @@ local crtCanvas = {}
 local crtShader = {}
 local crtShaderMode = 3
 local accumulatedTime = 0
+local isDescaled = false
 
 -- Related to volume
 local showVolumeTime = 1.5
@@ -139,7 +140,7 @@ end
 
 function love.mousepressed(x, y, button)
     -- Shoot
-    if button == 1 or (player.implosionShot and button == 2) then
+    if (player.explosionShot and button == 1) or (player.implosionShot and button == 2) then
         -- Dont shoot when paused (duh), if player cooldown hasnt zeroed yet or it shots are over
         if paused or player.timer > 0 or player.remainingShots == 0 then return end
 
@@ -210,6 +211,9 @@ function love.keypressed(key)
         else
             love.audio.setVolume(sfx.volume/100.0)
         end
+    elseif key == "space" then
+        -- Controlls zooming
+        isDescaled = not isDescaled
     end
 end
 
@@ -234,7 +238,12 @@ function love.draw()
 
     -- Renders the world (deslocated by camera so player is always centralized)
     love.graphics.push()
-        -- Make sure the player is centralizes
+        -- Make sure the player is centralized, zooming out when requested
+        if isDescaled then
+            love.graphics.translate(VW/2, VH/2)
+            love.graphics.scale(0.5)
+            love.graphics.translate(-VW/2, -VH/2)
+        end
         love.graphics.translate(-camera.x, -camera.y)
 
         -- Draws player
@@ -253,6 +262,10 @@ function love.draw()
 
         ui.drawShootCooldown()
     love.graphics.pop()
+
+    if isDescaled then
+        ui.drawDescaleFeedback()
+    end
 
     -- Passing level feedback
     if levelLoader.gotonext then
