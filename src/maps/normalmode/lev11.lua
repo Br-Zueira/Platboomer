@@ -8,7 +8,7 @@ local travellingDist = 100
 local travelPlatWidth = 5
 local travelPlatSpeed = 3
 local endPlatWidth = 30
-local height = 18
+local height = 15
 
 local row = {}
 for _ = 1, travellingDist do

@@ -109,14 +109,14 @@ insertBegin()
     insertSection(10, false, true)
     insertSection(10, true, true)
 
-    insertSection(200)
+    insertSection(300)
     local rotatingLaserHeight1 = #level.layout - 50
-    local rotatingLaserHeight2 = rotatingLaserHeight1 + levelWidth + 5
-    local rotatingLaserHeight3 = rotatingLaserHeight2 + levelWidth + 5
-    local rotatingLaserHeight4 = rotatingLaserHeight3 + levelWidth + 5
-    local rotatingLaserHeight5 = rotatingLaserHeight4 + levelWidth + 15
+    local rotatingLaserHeight2 = rotatingLaserHeight1 + levelWidth + 15
+    local rotatingLaserHeight3 = rotatingLaserHeight2 + levelWidth + 15
+    local rotatingLaserHeight4 = rotatingLaserHeight3 + levelWidth + 15
+    local rotatingLaserHeight5 = rotatingLaserHeight4 + levelWidth + 35
 
-    insertSection(100)
+    insertSection(200)
 insertEnd()
 
 reverseLayout()

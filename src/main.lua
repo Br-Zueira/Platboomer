@@ -171,6 +171,7 @@ function love.mousepressed(x, y, button)
 
         player.body:setX(mouseX)
         player.body:setY(mouseY)
+        player.body:setLinearVelocity(player.body:getLinearVelocity(), 0)
     end
 end
 

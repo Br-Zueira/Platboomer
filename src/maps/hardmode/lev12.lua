@@ -14,7 +14,7 @@ local playerTrackHeight = 10
 local spawnMargin = 5
 local explodemeRoomWidth = 10
 local gapPos = 100
-local gapSize = 58
+local gapSize = 50
 
 local ceiling = {} -- Ends up like {1, 1, 1, 1... 1}
 for _ = 1, levelWidth do
@@ -70,15 +70,15 @@ end
 table.insert(level.layout, spawnRowFiller)
 table.insert(level.layout, floor)
 
-local fizzlerClockerTime = 2
-local defaultFizzlerSpeed = -108
+local fizzlerClockerTime = 3
+local defaultFizzlerSpeed = -72
 level.props = {
     { id = 1, x = 32*(spawnMargin + 1) + 16, y = 32*crateTrackHeight + 16, orientation = 0, data = { name = "companionCrate" } },
 
     { id = 4, x = 32*(levelWidth - 2) + 16, y = 32*crateTrackHeight + 24, orientation = 0, data = { name = "pushBtn" } },
     { id = 5, x = 32*(levelWidth - 1) + 16, y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = { activatorName = "pushBtn", height = 32*playerTrackHeight } },
 
-    { id = 2, x = 32*(levelWidth + explodemeRoomWidth/2), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = { hardmode = true } },
+    { id = 2, x = 32*(levelWidth + explodemeRoomWidth/2), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = {} },
 
     { id = 9, x = 32*15, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { activatorName = "fizzlerToggler", height = 32*crateTrackHeight } },
     { id = 8, x = 32*17, y = 32*(crateTrackHeight - 1), orientation = 0, data = { name = "fizzlerToggler", time = fizzlerClockerTime  } },
@@ -104,8 +104,6 @@ level.props = {
 
     { id = 7, x = 32*(170 + playerTrackHeight*2), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = { height = 32*(playerTrackHeight - 2), spinningSpeed = defaultFizzlerSpeed } },
     { id = 7, x = 32*(170 + playerTrackHeight*2), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 90, data = { height = 32*(playerTrackHeight - 2), spinningSpeed = defaultFizzlerSpeed } },
-
-    { id = 7, x = -32*10, y = 32*(crateTrackHeight + 1), orientation = 0, data = { height = 32*(crateTrackHeight + playerTrackHeight + 3), followXSpeed = 32*2 } },
 }
 
 return level

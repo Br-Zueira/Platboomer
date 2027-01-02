@@ -37,8 +37,8 @@ end
 
 local platformWidth = 5
 local platformOffset = 25
-local gapHeight = 18
-local gapWidth = 75
+local gapHeight = 14
+local gapWidth = 60
 local secondaryPlatformWidth = 8
 local horizontalPatternRepetition = 3
 

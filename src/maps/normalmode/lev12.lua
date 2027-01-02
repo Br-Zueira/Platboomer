@@ -91,10 +91,10 @@ level.props = {
     { id = 9, x = 32*50, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { height = 32*crateTrackHeight, activatorName = "explodeBtn" } },
     { id = 6, x = 32*50, y = 32*(crateTrackHeight + 2) + 8, orientation = 180, data = { cooldown = 3, name = "explodeBtn" } },
 
-    { id = 9, x = 32*70, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { height = 32*crateTrackHeight, spinningSpeed = defaultFizzlerSpeed } },
-    { id = 9, x = 32*70, y = 32*(crateTrackHeight/2 + 1), orientation = 90, data = { height = 32*crateTrackHeight, spinningSpeed = defaultFizzlerSpeed } },
+    { id = 9, x = 32*70, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { height = 32*crateTrackHeight, spinningSpeed = defaultFizzlerSpeed/2 } },
+    { id = 9, x = 32*70, y = 32*(crateTrackHeight/2 + 1), orientation = 90, data = { height = 32*crateTrackHeight, spinningSpeed = defaultFizzlerSpeed/2 } },
 
-    { id = 9, x = 32*90, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { height = 32*crateTrackHeight, spinningSpeed = defaultFizzlerSpeed*2 } },
+    { id = 9, x = 32*90, y = 32*(crateTrackHeight/2 + 1), orientation = 0, data = { height = 32*crateTrackHeight, spinningSpeed = defaultFizzlerSpeed*1.5 } },
 
     { id = 7, x = 32*(170 + playerTrackHeight*0), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 0, data = { height = 32*(playerTrackHeight - 2), spinningSpeed = defaultFizzlerSpeed } },
     { id = 7, x = 32*(170 + playerTrackHeight*0), y = 32*(crateTrackHeight + playerTrackHeight/2 + 2), orientation = 90, data = { height = 32*(playerTrackHeight - 2), spinningSpeed = defaultFizzlerSpeed } },
